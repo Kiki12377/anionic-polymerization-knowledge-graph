@@ -1,0 +1,2196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高频速查表 — 阴离子聚合知识库</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+/* ==========================================
+   阴离子聚合知识库 — 设计系统
+   ========================================== */
+:root {
+  /* 主色调 — 深蓝 */
+  --primary: #1a56db;
+  --primary-light: #e8f0fe;
+  --primary-dark: #103c9e;
+
+  /* 语义色 */
+  --accent-warm: #c2410c;
+  --accent-warm-light: #fff7ed;
+  --accent-green: #15803d;
+  --accent-green-light: #f0fdf4;
+
+  /* 中性色 */
+  --bg: #f8fafc;
+  --bg-card: #ffffff;
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --border: #e2e8f0;
+  --border-light: #f1f5f9;
+
+  /* 侧边栏 */
+  --sidebar-bg: #0f172a;
+  --sidebar-text: #cbd5e1;
+  --sidebar-text-dim: #64748b;
+  --sidebar-hover: #1e293b;
+  --sidebar-active: #1a56db;
+
+  /* 排版 */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "SF Mono", "Menlo", "Monaco", "Consolas", "JetBrains Mono", monospace;
+  --radius: 8px;
+  --radius-sm: 5px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text);
+  background: var(--bg);
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ==========================================
+   侧边栏 — 深色主题
+   ========================================== */
+.sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  padding: 24px 0;
+  overflow-y: auto;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  font-size: 13px;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+
+.sidebar-header {
+  padding: 0 20px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 8px;
+}
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none !important;
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.sidebar-logo .logo-icon {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.sidebar-logo:hover .logo-icon {
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+}
+.sidebar-subtitle {
+  font-size: 11px;
+  color: var(--sidebar-text-dim);
+  margin-top: 4px;
+  padding-left: 42px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.sidebar-section {
+  padding: 8px 20px;
+}
+.sidebar-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sidebar-text-dim);
+  padding: 12px 0 6px;
+}
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+.sidebar li {
+  margin: 0;
+}
+.sidebar li a {
+  display: block;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--sidebar-text);
+  text-decoration: none;
+  transition: all 0.15s;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.sidebar li a:hover {
+  background: var(--sidebar-hover);
+  color: #e2e8f0;
+}
+.sidebar li a.active {
+  background: var(--sidebar-active);
+  color: #fff;
+  font-weight: 600;
+}
+.sidebar .nav-dir {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sidebar-text-dim);
+  padding: 14px 0 4px 0;
+}
+.sidebar .nav-dir:first-child { padding-top: 0; }
+
+/* ==========================================
+   主内容区
+   ========================================== */
+.main {
+  flex: 1;
+  min-width: 0;
+  max-width: 860px;
+  padding: 36px 48px 80px;
+}
+
+/* 面包屑 */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  padding: 8px 14px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.breadcrumb a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.breadcrumb a:hover { color: var(--primary); }
+.breadcrumb .sep { color: var(--border); font-size: 14px; }
+.breadcrumb .current { color: var(--text); font-weight: 500; }
+
+.btn-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 14px;
+  background: var(--primary);
+  color: #fff !important;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.btn-home:hover {
+  background: var(--primary-dark);
+  color: #fff !important;
+}
+
+/* 搜索框 */
+.search-box {
+  position: relative;
+  margin-bottom: 24px;
+}
+.search-box input {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.search-box input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(26,86,219,0.1);
+}
+.search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: var(--shadow-md);
+  z-index: 100;
+  max-height: 360px;
+  overflow-y: auto;
+}
+.sr-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  text-decoration: none !important;
+  color: var(--text);
+  border-bottom: 1px solid var(--border-light);
+  transition: background 0.1s;
+}
+.sr-item:last-child { border-bottom: none; }
+.sr-item:hover { background: var(--primary-light); }
+.sr-title { font-size: 14px; font-weight: 500; }
+.sr-cat {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--border-light);
+  padding: 2px 8px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+.sr-empty {
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ==========================================
+   排版系统 — 标题层级
+   ========================================== */
+h1 {
+  font-size: 2em;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 0.4em;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  position: relative;
+  padding-bottom: 0.4em;
+}
+h1::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 60px; height: 3px;
+  background: linear-gradient(90deg, var(--primary), #60a5fa);
+  border-radius: 3px;
+}
+
+h2 {
+  font-size: 1.45em;
+  font-weight: 700;
+  color: #1e293b;
+  margin-top: 2em;
+  margin-bottom: 0.6em;
+  letter-spacing: -0.01em;
+  padding-left: 12px;
+  border-left: 3px solid var(--primary);
+  line-height: 1.4;
+}
+
+h3 {
+  font-size: 1.15em;
+  font-weight: 600;
+  color: #334155;
+  margin-top: 1.6em;
+  margin-bottom: 0.5em;
+}
+
+h4 {
+  font-size: 1em;
+  font-weight: 600;
+  color: #475569;
+  margin-top: 1.3em;
+  margin-bottom: 0.4em;
+}
+
+p {
+  margin-bottom: 1em;
+  color: #334155;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s;
+}
+a:hover {
+  border-bottom-color: var(--primary);
+}
+
+/* 引用块 — 更醒目的设计 */
+blockquote {
+  border-left: 3px solid var(--primary);
+  margin: 1.4em 0;
+  padding: 14px 20px;
+  background: var(--primary-light);
+  color: #1e40af;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.95em;
+  position: relative;
+}
+blockquote::before {
+  content: '"';
+  position: absolute;
+  left: 10px; top: 4px;
+  font-size: 28px;
+  color: #93c5fd;
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+blockquote p { color: inherit; margin-bottom: 0.3em; }
+
+/* 代码 */
+code {
+  background: #f1f5f9;
+  color: #be123c;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-size: 0.88em;
+  font-family: var(--font-mono);
+  border: 1px solid #e2e8f0;
+}
+pre {
+  background: #1e293b;
+  color: #f1f5f9;
+  padding: 18px 22px;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  margin: 1.2em 0;
+  font-size: 0.88em;
+  line-height: 1.6;
+  box-shadow: var(--shadow);
+}
+pre code {
+  background: none;
+  color: #f1f5f9;
+  padding: 0;
+  border: none;
+  font-size: inherit;
+}
+pre p, pre span, pre a, pre strong, pre em, pre li {
+  color: #f1f5f9;
+}
+pre h1, pre h2, pre h3, pre h4 {
+  color: #fff;
+}
+pre a {
+  color: #93c5fd;
+  border-bottom-color: #93c5fd;
+}
+pre a:hover {
+  color: #bfdbfe;
+}
+
+/* 表格 — 现代卡片风格 */
+.table-wrapper {
+  overflow-x: auto;
+  margin: 1.4em 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+thead th {
+  background: #f8fafc;
+  font-weight: 700;
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+  white-space: nowrap;
+}
+tbody td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text);
+  vertical-align: top;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover td { background: #f8fafc; }
+
+/* 水平线 */
+hr {
+  border: none;
+  height: 1px;
+  background: var(--border);
+  margin: 2.5em 0;
+}
+
+/* 图片 */
+img {
+  max-width: 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin: 1em 0;
+}
+
+/* 列表 */
+.main ul, .main ol {
+  margin: 0.8em 0 1.2em 1.5em;
+  color: #334155;
+}
+.main li {
+  margin-bottom: 0.35em;
+  padding-left: 2px;
+}
+.main li::marker { color: var(--primary); }
+
+/* 未解析的链接 */
+.unresolved-link {
+  color: var(--text-muted);
+  font-style: italic;
+  border-bottom: 1px dashed var(--text-muted);
+}
+
+/* ==========================================
+   首页特有样式
+   ========================================== */
+.hero-card {
+  background: linear-gradient(135deg, #1e3a5f, #1a56db);
+  color: #fff;
+  padding: 36px 40px;
+  border-radius: 12px;
+  margin-bottom: 32px;
+  box-shadow: 0 8px 30px rgba(26,86,219,0.2);
+}
+.hero-card h1 { color: #fff; border: none; margin-bottom: 0.2em; }
+.hero-card h1::after { background: rgba(255,255,255,0.3); }
+.hero-card p { color: rgba(255,255,255,0.85); font-size: 1.05em; }
+
+.scholar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin: 1.5em 0;
+}
+.scholar-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+.scholar-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+.scholar-card .name {
+  font-weight: 700;
+  font-size: 1.05em;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+.scholar-card .affiliation {
+  font-size: 0.82em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+.scholar-card .direction {
+  font-size: 0.88em;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.scholar-card .lab-link {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.82em;
+  color: var(--primary);
+  border: 1px solid var(--primary-light);
+  padding: 4px 12px;
+  border-radius: 20px;
+  transition: all 0.15s;
+}
+.scholar-card .lab-link:hover {
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin: 1em 0 2em;
+}
+.module-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s;
+}
+.module-card:hover { box-shadow: var(--shadow); }
+.module-card h3 {
+  margin-top: 0;
+  font-size: 1em;
+  color: var(--primary);
+}
+.module-card p, .module-card a {
+  font-size: 0.9em;
+  color: var(--text-secondary);
+}
+
+/* ==========================================
+   移动端适配 — 子页面
+   ========================================== */
+/* 汉堡菜单按钮（桌面端隐藏） */
+.hamburger-btn {
+  display: none;
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10001;
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--sidebar-bg);
+  border: 1px solid rgba(255,255,255,0.12);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+.hamburger-btn span {
+  display: block;
+  width: 18px; height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.25s ease;
+}
+.hamburger-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger-btn.open span:nth-child(2) { opacity: 0; }
+.hamburger-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* 侧边栏遮罩 */
+.sidebar-backdrop {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 9998;
+}
+
+@media (max-width: 768px) {
+  .hamburger-btn { display: flex; }
+  body { flex-direction: column; padding-top: 0; }
+
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 280px !important;
+    min-width: 280px !important;
+    height: 100vh !important;
+    z-index: 9999;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow-y: auto;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.3);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-backdrop.show { display: block; }
+
+  .main {
+    padding: 56px 18px 80px !important;
+    max-width: 100% !important;
+    overflow-x: hidden;
+  }
+
+  /* 标题 — 移动端适当缩小，保持层次感 */
+  h1 { font-size: 1.55em; margin-bottom: 0.5em; padding-bottom: 0.3em; }
+  h1::after { width: 40px; height: 2px; }
+  h2 { font-size: 1.2em; margin-top: 1.6em; margin-bottom: 0.5em; padding-left: 10px; border-left-width: 2px; }
+  h3 { font-size: 1.05em; margin-top: 1.3em; margin-bottom: 0.4em; }
+  h4 { font-size: 0.95em; margin-top: 1em; }
+
+  /* 段落 — 加大行距提升可读性 */
+  p { font-size: 0.95em; line-height: 1.8; margin-bottom: 0.9em; }
+
+  /* 面包屑 — 紧凑排列 */
+  .breadcrumb {
+    flex-wrap: wrap;
+    gap: 3px;
+    padding: 7px 10px;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    border-radius: 6px;
+  }
+  .btn-home { font-size: 10px; padding: 3px 9px; border-radius: 4px; }
+
+  /* 搜索 */
+  .search-box { margin-bottom: 18px; }
+  .search-box input { font-size: 14px; padding: 10px 14px; border-radius: 6px; }
+  .search-results { max-height: 260px; border-radius: 0 0 6px 6px; }
+  .sr-item { padding: 10px 14px; }
+  .sr-title { font-size: 13px; }
+  .sr-cat { font-size: 10px; padding: 2px 6px; }
+
+  /* 表格 — 用 wrapper 包裹实现横向滚动 + 视觉提示 */
+  .table-wrapper {
+    margin: 1em 0;
+    border-radius: 6px;
+  }
+  table {
+    font-size: 0.8em;
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 6px;
+  }
+  thead th { padding: 8px 10px; white-space: nowrap; font-size: 0.8em; }
+  tbody td { padding: 8px 10px; line-height: 1.5; }
+
+  /* 代码块 — 紧凑但清晰 */
+  pre {
+    padding: 14px 16px;
+    font-size: 0.8em;
+    border-radius: 6px;
+    margin: 1em 0;
+    line-height: 1.55;
+  }
+  code { font-size: 0.88em; padding: 1px 5px; }
+
+  /* 图片 — 去阴影、缩小圆角、撑满宽度 */
+  img {
+    border-radius: 4px;
+    box-shadow: none;
+    margin: 0.6em 0;
+    max-width: 100%;
+  }
+
+  /* 引用块 — 紧凑版 */
+  blockquote {
+    padding: 10px 14px;
+    font-size: 0.92em;
+    margin: 1em 0;
+    border-left-width: 2px;
+    border-radius: 0 4px 4px 0;
+  }
+  blockquote::before { font-size: 22px; left: 6px; top: 2px; }
+
+  /* 列表 — 减少缩进，避免文字被挤到右边 */
+  .main ul, .main ol {
+    margin: 0.6em 0 1em 1.2em;
+    font-size: 0.95em;
+    line-height: 1.75;
+  }
+  .main li { margin-bottom: 0.3em; }
+
+  /* 水平线 */
+  hr { margin: 1.6em 0; }
+
+  .scholar-grid, .module-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .main { padding: 50px 14px 60px !important; }
+  h1 { font-size: 1.4em; }
+  h2 { font-size: 1.12em; }
+  h3 { font-size: 1em; }
+  p { font-size: 0.93em; line-height: 1.78; }
+  .breadcrumb { font-size: 10px; padding: 6px 8px; }
+  table { font-size: 0.74em; }
+  thead th { padding: 6px 8px; }
+  tbody td { padding: 6px 8px; }
+  pre { padding: 12px 14px; font-size: 0.74em; }
+  blockquote { padding: 8px 12px; font-size: 0.88em; }
+  .main ul, .main ol { margin-left: 1em; font-size: 0.93em; }
+}
+</style>
+</head>
+<body>
+<button class="hamburger-btn" id="hamburgerBtn" aria-label="菜单">
+  <span></span><span></span><span></span>
+</button>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a href="../index.html" class="sidebar-logo">
+      <span class="logo-icon">⚛</span>阴离子聚合知识库
+    </a>
+    <div class="sidebar-subtitle">Anionic Polymerization</div>
+  </div>
+  <div class="sidebar-section">
+    <div class="nav-dir">📋 原始资料</div><li><a href="../raw/阴离子聚合领域知识研究整理.html">阴离子聚合领域知识研究整理</a></li><li><a href="../raw/阴离子聚合思维导图.html">阴离子聚合思维导图</a></li><li><a href="../raw/原始资料·三场讲座知识点汇总.html">原始资料·三场讲座知识点汇总</a></li><li><a href="../raw/AndTech讲座信息.html">AndTech讲座信息</a></li><li><a href="../raw/README.html">README</a></li><div class="nav-dir">📖 术语库</div><li><a href="../glossary/00-高频速查表.html" class="active">00-高频速查表</a></li><li><a href="../glossary/01-聚合反应基础.html">01-聚合反应基础</a></li><li><a href="../glossary/02-阴离子聚合专论.html">02-阴离子聚合专论</a></li><li><a href="../glossary/03-高分子结构.html">03-高分子结构</a></li><li><a href="../glossary/04-表征技术.html">04-表征技术</a></li><li><a href="../glossary/05-中日术语陷阱.html">05-中日术语陷阱</a></li><li><a href="../glossary/阴离子聚合三语词典.html">阴离子聚合三语词典</a></li><div class="nav-dir">🧠 核心概念</div><li><a href="../wiki/concepts/闭环反应.html">闭环反应</a></li><li><a href="../wiki/concepts/表征技术总览.html">表征技术总览</a></li><li><a href="../wiki/concepts/玻璃化转变温度.html">玻璃化转变温度</a></li><li><a href="../wiki/concepts/分子量与分子量分布.html">分子量与分子量分布</a></li><li><a href="../wiki/concepts/共聚反应.html">共聚反应</a></li><li><a href="../wiki/concepts/官能团兼容.html">官能团兼容</a></li><li><a href="../wiki/concepts/核胶法.html">核胶法</a></li><li><a href="../wiki/concepts/活性阴离子聚合.html">活性阴离子聚合</a></li><li><a href="../wiki/concepts/开环聚合.html">开环聚合</a></li><li><a href="../wiki/concepts/扩环聚合.html">扩环聚合</a></li><li><a href="../wiki/concepts/立构规整性.html">立构规整性</a></li><li><a href="../wiki/concepts/连锁聚合.html">连锁聚合</a></li><li><a href="../wiki/concepts/链转移反应.html">链转移反应</a></li><li><a href="../wiki/concepts/流变学特性.html">流变学特性</a></li><li><a href="../wiki/concepts/嵌段共聚物自组装.html">嵌段共聚物自组装</a></li><li><a href="../wiki/concepts/缩聚反应.html">缩聚反应</a></li><li><a href="../wiki/concepts/拓扑结构.html">拓扑结构</a></li><li><a href="../wiki/concepts/碳阴离子.html">碳阴离子</a></li><li><a href="../wiki/concepts/外亚甲基单体.html">外亚甲基单体</a></li><li><a href="../wiki/concepts/星形聚合物.html">星形聚合物</a></li><li><a href="../wiki/concepts/序列控制.html">序列控制</a></li><li><a href="../wiki/concepts/遥爪聚合物.html">遥爪聚合物</a></li><li><a href="../wiki/concepts/一次结构.html">一次结构</a></li><li><a href="../wiki/concepts/异端基遥爪聚合物.html">异端基遥爪聚合物</a></li><li><a href="../wiki/concepts/引发剂.html">引发剂</a></li><li><a href="../wiki/concepts/引发体系概览.html">引发体系概览</a></li><li><a href="../wiki/concepts/圆偏振发光.html">圆偏振发光</a></li><li><a href="../wiki/concepts/自交替聚合.html">自交替聚合</a></li><div class="nav-dir">👤 实体</div><li><a href="../wiki/entities/工藤宏人.html">工藤宏人</a></li><li><a href="../wiki/entities/金刚烷.html">金刚烷</a></li><li><a href="../wiki/entities/平井智康.html">平井智康</a></li><li><a href="../wiki/entities/石曽根隆.html">石曽根隆</a></li><li><a href="../wiki/entities/AndTech.html">AndTech</a></li><li><a href="../wiki/entities/Break-Seal.html">Break-Seal</a></li><li><a href="../wiki/entities/p-二乙烯基苯.html">p-二乙烯基苯</a></li><li><a href="../wiki/entities/Schlenk瓶.html">Schlenk瓶</a></li><li><a href="../wiki/entities/α-亚甲基-γ-丁内酯.html">α-亚甲基-γ-丁内酯</a></li><div class="nav-dir">🔗 综合主题</div><li><a href="../wiki/syntheses/从聚合控制到功能材料.html">从聚合控制到功能材料</a></li><li><a href="../wiki/syntheses/三位学者研究对比.html">三位学者研究对比</a></li><li><a href="../wiki/syntheses/阴离子聚合机理综述.html">阴离子聚合机理综述</a></li><li><a href="../wiki/syntheses/阴离子聚合技术演进.html">阴离子聚合技术演进</a></li><li><a href="../wiki/syntheses/阴离子聚合知识图谱.html">阴离子聚合知识图谱</a></li>
+  </div>
+</nav>
+<main class="main">
+  <div class="breadcrumb">
+    <a href="../index.html" class="btn-home">← 返回知识库首页</a>
+     <span class="sep">›</span> <a href="../glossary/">glossary</a>
+  </div>
+  <div class="search-box">
+    <input type="text" id="pageSearch" placeholder="🔍 搜索知识库页面..." autocomplete="off">
+    <div class="search-results" id="searchResults" style="display:none;"></div>
+  </div>
+  <h1>高频速查表</h1>
+<blockquote>同传现场最需要秒出的核心术语，按话题聚合。所有标注"高频"的术语集中在此，其余中低频术语见各分类文件。</blockquote>
+<h2>聚合反应基础</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">日语</th>
+<th style="text-align:left">中文</th>
+<th style="text-align:left">英文</th>
+<th style="text-align:left">一句话定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">重合反応</td>
+<td style="text-align:left">聚合反应</td>
+<td style="text-align:left">Polymerization</td>
+<td style="text-align:left">单体形成高分子的反应</td>
+</tr>
+<tr>
+<td style="text-align:left">付加重合</td>
+<td style="text-align:left">加聚反应</td>
+<td style="text-align:left">Addition Polymerization</td>
+<td style="text-align:left">双键打开、不产生小分子的连锁聚合</td>
+</tr>
+<tr>
+<td style="text-align:left">共重合</td>
+<td style="text-align:left">共聚反应</td>
+<td style="text-align:left">Copolymerization</td>
+<td style="text-align:left">两种以上单体共同聚合</td>
+</tr>
+<tr>
+<td style="text-align:left">連鎖重合</td>
+<td style="text-align:left">连锁聚合</td>
+<td style="text-align:left">Chain Polymerization</td>
+<td style="text-align:left">活性中心沿链端依次加成</td>
+</tr>
+<tr>
+<td style="text-align:left">重合度</td>
+<td style="text-align:left">聚合度</td>
+<td style="text-align:left">Degree of Polymerization (DP)</td>
+<td style="text-align:left">链节重复次数</td>
+</tr>
+<tr>
+<td style="text-align:left">単量体</td>
+<td style="text-align:left">单体</td>
+<td style="text-align:left">Monomer</td>
+<td style="text-align:left">聚合原料分子</td>
+</tr>
+<tr>
+<td style="text-align:left">重合体</td>
+<td style="text-align:left">聚合物</td>
+<td style="text-align:left">Polymer</td>
+<td style="text-align:left">重复单元组成的高分子</td>
+</tr>
+<tr>
+<td style="text-align:left">ブロック共重合</td>
+<td style="text-align:left">嵌段共聚</td>
+<td style="text-align:left">Block Copolymerization</td>
+<td style="text-align:left">不同链段依次连接的共聚物</td>
+</tr>
+</tbody>
+</table>
+<h2>阴离子聚合专论</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">日语</th>
+<th style="text-align:left">中文</th>
+<th style="text-align:left">英文</th>
+<th style="text-align:left">一句话定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">アニオン重合</td>
+<td style="text-align:left">阴离子聚合</td>
+<td style="text-align:left">Anionic Polymerization</td>
+<td style="text-align:left">以碳阴离子为活性中心的链式聚合</td>
+</tr>
+<tr>
+<td style="text-align:left">リビングアニオン重合</td>
+<td style="text-align:left">活性阴离子聚合</td>
+<td style="text-align:left">Living Anionic Polymerization</td>
+<td style="text-align:left">无终止、无链转移的阴离子聚合</td>
+</tr>
+<tr>
+<td style="text-align:left">リビング重合</td>
+<td style="text-align:left">活性聚合</td>
+<td style="text-align:left">Living Polymerization</td>
+<td style="text-align:left">无不可逆终止的聚合过程</td>
+</tr>
+<tr>
+<td style="text-align:left">リビングポリマー</td>
+<td style="text-align:left">活性聚合物</td>
+<td style="text-align:left">Living Polymer</td>
+<td style="text-align:left">链端保持活性的聚合物</td>
+</tr>
+<tr>
+<td style="text-align:left">開始剤</td>
+<td style="text-align:left">引发剂</td>
+<td style="text-align:left">Initiator</td>
+<td style="text-align:left">引发聚合、产生活性中心的物质</td>
+</tr>
+<tr>
+<td style="text-align:left">成長末端</td>
+<td style="text-align:left">生长末端</td>
+<td style="text-align:left">Growing Chain End</td>
+<td style="text-align:left">活性链的末端活性中心</td>
+</tr>
+<tr>
+<td style="text-align:left">停止反応</td>
+<td style="text-align:left">终止反应</td>
+<td style="text-align:left">Termination</td>
+<td style="text-align:left">活性中心被不可逆破坏</td>
+</tr>
+<tr>
+<td style="text-align:left">開始反応</td>
+<td style="text-align:left">引发反应</td>
+<td style="text-align:left">Initiation</td>
+<td style="text-align:left">引发剂生成活性中心的反应</td>
+</tr>
+<tr>
+<td style="text-align:left">成長反応</td>
+<td style="text-align:left">增长反应</td>
+<td style="text-align:left">Propagation</td>
+<td style="text-align:left">活性中心加成单体的反应</td>
+</tr>
+<tr>
+<td style="text-align:left">対イオン</td>
+<td style="text-align:left">反离子</td>
+<td style="text-align:left">Counterion</td>
+<td style="text-align:left">与碳阴离子配对的金属阳离子</td>
+</tr>
+<tr>
+<td style="text-align:left">カルバニオン</td>
+<td style="text-align:left">碳阴离子</td>
+<td style="text-align:left">Carbanion</td>
+<td style="text-align:left">带孤对电子的碳负离子（活性中心）</td>
+</tr>
+<tr>
+<td style="text-align:left">活性種</td>
+<td style="text-align:left">活性种</td>
+<td style="text-align:left">Active Species</td>
+<td style="text-align:left">实际参与链增长的化学物种</td>
+</tr>
+<tr>
+<td style="text-align:left">分散度</td>
+<td style="text-align:left">分散度</td>
+<td style="text-align:left">Dispersity (Đ)</td>
+<td style="text-align:left">Mw/Mn，衡量分子量分布宽度</td>
+</tr>
+</tbody>
+</table>
+<h2>高分子结构</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">日语</th>
+<th style="text-align:left">中文</th>
+<th style="text-align:left">英文</th>
+<th style="text-align:left">一句话定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">立体規則性</td>
+<td style="text-align:left">立构规整性</td>
+<td style="text-align:left">Stereoregularity / Tacticity</td>
+<td style="text-align:left">手性中心空间排列的规整程度</td>
+</tr>
+<tr>
+<td style="text-align:left">アイソタクチック</td>
+<td style="text-align:left">等规（全同）</td>
+<td style="text-align:left">Isotactic</td>
+<td style="text-align:left">所有手性中心构型相同</td>
+</tr>
+<tr>
+<td style="text-align:left">シンジオタクチック</td>
+<td style="text-align:left">间规（间同）</td>
+<td style="text-align:left">Syndiotactic</td>
+<td style="text-align:left">手性中心交替排列</td>
+</tr>
+<tr>
+<td style="text-align:left">アタクチック</td>
+<td style="text-align:left">无规</td>
+<td style="text-align:left">Atactic</td>
+<td style="text-align:left">手性中心随机分布</td>
+</tr>
+<tr>
+<td style="text-align:left">分子量</td>
+<td style="text-align:left">分子量</td>
+<td style="text-align:left">Molecular Weight (MW)</td>
+<td style="text-align:left">原子量之和</td>
+</tr>
+<tr>
+<td style="text-align:left">数平均分子量</td>
+<td style="text-align:left">数均分子量</td>
+<td style="text-align:left">Number-Average MW (Mn)</td>
+<td style="text-align:left">按分子数平均</td>
+</tr>
+<tr>
+<td style="text-align:left">重量平均分子量</td>
+<td style="text-align:left">重均分子量</td>
+<td style="text-align:left">Weight-Average MW (Mw)</td>
+<td style="text-align:left">按重量分数平均</td>
+</tr>
+<tr>
+<td style="text-align:left">分子量分布</td>
+<td style="text-align:left">分子量分布</td>
+<td style="text-align:left">MWD</td>
+<td style="text-align:left">不同分子量比例</td>
+</tr>
+<tr>
+<td style="text-align:left">一次構造</td>
+<td style="text-align:left">一次结构</td>
+<td style="text-align:left">Primary Structure</td>
+<td style="text-align:left">MW + MWD + 序列 + 立构</td>
+</tr>
+<tr>
+<td style="text-align:left">らせん構造</td>
+<td style="text-align:left">螺旋结构</td>
+<td style="text-align:left">Helical Structure</td>
+<td style="text-align:left">链以螺旋方式盘绕</td>
+</tr>
+<tr>
+<td style="text-align:left">キラル</td>
+<td style="text-align:left">手性</td>
+<td style="text-align:left">Chiral</td>
+<td style="text-align:left">与其镜像不重合</td>
+</tr>
+<tr>
+<td style="text-align:left">立体選択性</td>
+<td style="text-align:left">立构选择性</td>
+<td style="text-align:left">Stereoselectivity</td>
+<td style="text-align:left">优先生成某一构型的程度</td>
+</tr>
+<tr>
+<td style="text-align:left">モノマーシーケンス</td>
+<td style="text-align:left">单体序列</td>
+<td style="text-align:left">Monomer Sequence</td>
+<td style="text-align:left">单体沿链的排列顺序</td>
+</tr>
+</tbody>
+</table>
+<h2>表征技术</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">日语</th>
+<th style="text-align:left">中文</th>
+<th style="text-align:left">英文</th>
+<th style="text-align:left">一句话定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">核磁気共鳴 (NMR)</td>
+<td style="text-align:left">核磁共振</td>
+<td style="text-align:left">NMR</td>
+<td style="text-align:left">分子结构分析</td>
+</tr>
+<tr>
+<td style="text-align:left">ゲル浸透クロマトグラフィー (GPC)</td>
+<td style="text-align:left">凝胶渗透色谱</td>
+<td style="text-align:left">GPC</td>
+<td style="text-align:left">分子量分布测定</td>
+</tr>
+<tr>
+<td style="text-align:left">ガラス転移温度 (Tg)</td>
+<td style="text-align:left">玻璃化转变温度</td>
+<td style="text-align:left">Glass Transition Temperature</td>
+<td style="text-align:left">玻璃态→高弹态的转变点</td>
+</tr>
+</tbody>
+</table>
+<h2>⚠️ 最高危陷阱 — 秒级反应</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">听到日语</th>
+<th style="text-align:left">❌ 错误直译</th>
+<th style="text-align:left">✅ 正确译法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">重合 / 重合反応</td>
+<td style="text-align:left">重合 / 重合反应</td>
+<td style="text-align:left"><strong>聚合反应</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">重合体</td>
+<td style="text-align:left">重合体</td>
+<td style="text-align:left"><strong>聚合物</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">開始剤</td>
+<td style="text-align:left">开始剂</td>
+<td style="text-align:left"><strong>引发剂</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">停止反応</td>
+<td style="text-align:left">停止反应</td>
+<td style="text-align:left"><strong>终止反应</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">リビング</td>
+<td style="text-align:left">生活 / 活的</td>
+<td style="text-align:left"><strong>活性</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">テレケリック</td>
+<td style="text-align:left">特雷切利</td>
+<td style="text-align:left"><strong>遥爪</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">付加</td>
+<td style="text-align:left">付加</td>
+<td style="text-align:left"><strong>加成</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">制御</td>
+<td style="text-align:left">制御</td>
+<td style="text-align:left"><strong>控制</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">活性化</td>
+<td style="text-align:left">活性化</td>
+<td style="text-align:left"><strong>活化</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">ミクロ相分離</td>
+<td style="text-align:left">微观相分离</td>
+<td style="text-align:left"><strong>微相分离</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>讲座专属高频词</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">日语</th>
+<th style="text-align:left">中文</th>
+<th style="text-align:left">出现语境</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">精密合成</td>
+<td style="text-align:left">精密合成</td>
+<td style="text-align:left">三位学者的核心关键词</td>
+</tr>
+<tr>
+<td style="text-align:left">分子設計</td>
+<td style="text-align:left">分子设计</td>
+<td style="text-align:left">"新たな分子設計戦略"</td>
+</tr>
+<tr>
+<td style="text-align:left">機能性高分子</td>
+<td style="text-align:left">功能性高分子</td>
+<td style="text-align:left">讲座主题词</td>
+</tr>
+<tr>
+<td style="text-align:left">精密制御</td>
+<td style="text-align:left">精密控制</td>
+<td style="text-align:left">立构、序列的精准掌控</td>
+</tr>
+<tr>
+<td style="text-align:left">自己組織化</td>
+<td style="text-align:left">自组装</td>
+<td style="text-align:left">嵌段共聚物应用</td>
+</tr>
+<tr>
+<td style="text-align:left">光学的機能</td>
+<td style="text-align:left">光学功能</td>
+<td style="text-align:left">圆偏振发光材料</td>
+</tr>
+</tbody>
+</table>
+<h2>聚合方法 · 活性/受控聚合体系</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">日语</th>
+<th style="text-align:left">中文</th>
+<th style="text-align:left">英文</th>
+<th style="text-align:left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">各種リビング重合</td>
+<td style="text-align:left">各类活性聚合</td>
+<td style="text-align:left">various living polymerizations</td>
+<td style="text-align:left">活性聚合的统称</td>
+</tr>
+<tr>
+<td style="text-align:left">配位アニオン重合</td>
+<td style="text-align:left">配位阴离子聚合</td>
+<td style="text-align:left">coordination anionic polymerization</td>
+<td style="text-align:left">通过配位作用调控的阴离子聚合</td>
+</tr>
+<tr>
+<td style="text-align:left">開環メタセシス重合（ROMP）</td>
+<td style="text-align:left">开环易位聚合（ROMP）</td>
+<td style="text-align:left">ring-opening metathesis polymerization</td>
+<td style="text-align:left">环状烯烃通过金属卡宾开环的聚合</td>
+</tr>
+<tr>
+<td style="text-align:left">ニトロキシド媒介重合（NMP）</td>
+<td style="text-align:left">氮氧自由基调控聚合（NMP）</td>
+<td style="text-align:left">nitroxide-mediated polymerization</td>
+<td style="text-align:left">TEMPO等氮氧自由基调控的可逆终止</td>
+</tr>
+<tr>
+<td style="text-align:left">原子移動ラジカル重合（ATRP）</td>
+<td style="text-align:left">原子转移自由基聚合（ATRP）</td>
+<td style="text-align:left">atom transfer radical polymerization</td>
+<td style="text-align:left">过渡金属催化的可逆卤原子转移</td>
+</tr>
+<tr>
+<td style="text-align:left">可逆的付加開裂型連鎖移動（RAFT）</td>
+<td style="text-align:left">可逆加成-断裂链转移聚合（RAFT）</td>
+<td style="text-align:left">reversible addition-fragmentation chain transfer</td>
+<td style="text-align:left">二硫代酯调控的可逆链转移</td>
+</tr>
+<tr>
+<td style="text-align:left">イモータル重合</td>
+<td style="text-align:left">不灭聚合</td>
+<td style="text-align:left">immortal polymerization</td>
+<td style="text-align:left">活性种数不随链数减少的聚合</td>
+</tr>
+<tr>
+<td style="text-align:left">官能基転位重合（GTP）</td>
+<td style="text-align:left">基团转移聚合（GTP）</td>
+<td style="text-align:left">group transfer polymerization</td>
+<td style="text-align:left">硅基在链端间转移的活性聚合</td>
+</tr>
+<tr>
+<td style="text-align:left">制御されたラジカル重合</td>
+<td style="text-align:left">受控自由基聚合</td>
+<td style="text-align:left">controlled radical polymerization (CRP)</td>
+<td style="text-align:left">NMP/ATRP/RAFT等的统称</td>
+</tr>
+<tr>
+<td style="text-align:left">配位イオン重合</td>
+<td style="text-align:left">配位离子聚合</td>
+<td style="text-align:left">coordination ionic polymerization</td>
+<td style="text-align:left">通过配位活化的离子聚合</td>
+</tr>
+<tr>
+<td style="text-align:left">逐次モノマー添加法</td>
+<td style="text-align:left">顺序单体添加法</td>
+<td style="text-align:left">sequential monomer addition</td>
+<td style="text-align:left">依次加入不同单体制备嵌段共聚物</td>
+</tr>
+</tbody>
+</table>
+<h2>聚合机理 · 基元反应与活性种</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">日语</th>
+<th style="text-align:left">中文</th>
+<th style="text-align:left">英文</th>
+<th style="text-align:left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">生長反応</td>
+<td style="text-align:left">链增长反应</td>
+<td style="text-align:left">propagation</td>
+<td style="text-align:left">活性中心反复加成单体的过程</td>
+</tr>
+<tr>
+<td style="text-align:left">停止反応</td>
+<td style="text-align:left">终止反应</td>
+<td style="text-align:left">termination</td>
+<td style="text-align:left">活性中心被不可逆破坏</td>
+</tr>
+<tr>
+<td style="text-align:left">連鎖移動反応</td>
+<td style="text-align:left">链转移反应</td>
+<td style="text-align:left">chain transfer reaction</td>
+<td style="text-align:left">活性中心转移到另一分子</td>
+</tr>
+<tr>
+<td style="text-align:left">素反応</td>
+<td style="text-align:left">基元反应</td>
+<td style="text-align:left">elementary reaction</td>
+<td style="text-align:left">不可再分的基本反应步骤</td>
+</tr>
+<tr>
+<td style="text-align:left">活性種</td>
+<td style="text-align:left">活性种</td>
+<td style="text-align:left">active species</td>
+<td style="text-align:left">实际参与链增长的化学物种</td>
+</tr>
+<tr>
+<td style="text-align:left">休眠種（ドーマント種）</td>
+<td style="text-align:left">休眠种</td>
+<td style="text-align:left">dormant species</td>
+<td style="text-align:left">暂时失活但可逆活化的链端</td>
+</tr>
+<tr>
+<td style="text-align:left">対ラジカル</td>
+<td style="text-align:left">对应自由基 / 稳定自由基</td>
+<td style="text-align:left">counter radical / stable radical</td>
+<td style="text-align:left">NMP中与增长链配对的自由基</td>
+</tr>
+<tr>
+<td style="text-align:left">生長末端</td>
+<td style="text-align:left">生长链末端</td>
+<td style="text-align:left">growing chain end</td>
+<td style="text-align:left">活性链的末端活性中心</td>
+</tr>
+<tr>
+<td style="text-align:left">末端官能基導入</td>
+<td style="text-align:left">末端官能团引入</td>
+<td style="text-align:left">end-functionalization</td>
+<td style="text-align:left">通过终止或后修饰在链端引入官能团</td>
+</tr>
+</tbody>
+</table>
+<h2>阴离子聚合 · 进阶机理术语</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">日语</th>
+<th style="text-align:left">中文</th>
+<th style="text-align:left">英文</th>
+<th style="text-align:left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">求核性</td>
+<td style="text-align:left">亲核性</td>
+<td style="text-align:left">nucleophilicity</td>
+<td style="text-align:left">碳阴离子进攻缺电子中心的倾向</td>
+</tr>
+<tr>
+<td style="text-align:left">電子吸引性置換基</td>
+<td style="text-align:left">吸电子取代基</td>
+<td style="text-align:left">electron-withdrawing substituent</td>
+<td style="text-align:left">通过诱导/共轭效应拉电子的基团</td>
+</tr>
+<tr>
+<td style="text-align:left">シリル基</td>
+<td style="text-align:left">硅烷基</td>
+<td style="text-align:left">silyl group</td>
+<td style="text-align:left">-SiR₃，常用作保护基</td>
+</tr>
+<tr>
+<td style="text-align:left">フェニル基</td>
+<td style="text-align:left">苯基</td>
+<td style="text-align:left">phenyl group</td>
+<td style="text-align:left">-C₆H₅，通过共轭稳定碳阴离子</td>
+</tr>
+<tr>
+<td style="text-align:left">不均化</td>
+<td style="text-align:left">歧化</td>
+<td style="text-align:left">disproportionation</td>
+<td style="text-align:left">两个相同活性种之间发生电子转移</td>
+</tr>
+<tr>
+<td style="text-align:left">分子内停止（一分子停止）</td>
+<td style="text-align:left">分子内终止（单分子终止）</td>
+<td style="text-align:left">unimolecular termination</td>
+<td style="text-align:left">活性链端自身发生终止反应</td>
+</tr>
+<tr>
+<td style="text-align:left">環化物</td>
+<td style="text-align:left">环化物</td>
+<td style="text-align:left">cyclized product</td>
+<td style="text-align:left">分子内环化生成的产物</td>
+</tr>
+<tr>
+<td style="text-align:left">不飽和末端</td>
+<td style="text-align:left">不饱和末端</td>
+<td style="text-align:left">unsaturated chain end</td>
+<td style="text-align:left">链端含双键，可由终止或副反应产生</td>
+</tr>
+<tr>
+<td style="text-align:left">イニファター</td>
+<td style="text-align:left">引发-转移-终止剂</td>
+<td style="text-align:left">iniferter</td>
+<td style="text-align:left">同时具备引发、转移、终止三种功能的试剂</td>
+</tr>
+<tr>
+<td style="text-align:left">結合解離</td>
+<td style="text-align:left">键解离</td>
+<td style="text-align:left">bond dissociation</td>
+<td style="text-align:left">化学键断裂，生成两个自由基或离子</td>
+</tr>
+<tr>
+<td style="text-align:left">可逆的切断</td>
+<td style="text-align:left">可逆切断</td>
+<td style="text-align:left">reversible cleavage</td>
+<td style="text-align:left">键断裂后可重新形成，常见于活性聚合</td>
+</tr>
+<tr>
+<td style="text-align:left">交換反応</td>
+<td style="text-align:left">交换反应</td>
+<td style="text-align:left">exchange reaction</td>
+<td style="text-align:left">活性种在不同链之间转移</td>
+</tr>
+<tr>
+<td style="text-align:left">連鎖移動剤</td>
+<td style="text-align:left">链转移剂</td>
+<td style="text-align:left">chain transfer agent</td>
+<td style="text-align:left">促使活性中心向另一分子转移的试剂</td>
+</tr>
+<tr>
+<td style="text-align:left">重合活性種</td>
+<td style="text-align:left">聚合活性种</td>
+<td style="text-align:left">propagating active species</td>
+<td style="text-align:left">实际驱动链增长的化学物种</td>
+</tr>
+<tr>
+<td style="text-align:left">開始剤法</td>
+<td style="text-align:left">引发剂法</td>
+<td style="text-align:left">initiator method</td>
+<td style="text-align:left">通过引发剂设计控制聚合的方法</td>
+</tr>
+<tr>
+<td style="text-align:left">停止剤法</td>
+<td style="text-align:left">终止剂法</td>
+<td style="text-align:left">terminator method</td>
+<td style="text-align:left">通过终止剂实现端基官能化的方法</td>
+</tr>
+<tr>
+<td style="text-align:left">イオンカップリング</td>
+<td style="text-align:left">离子偶联</td>
+<td style="text-align:left">ion coupling</td>
+<td style="text-align:left">活性链端与反离子之间的离子对作用</td>
+</tr>
+<tr>
+<td style="text-align:left">環ひずみ</td>
+<td style="text-align:left">环张力</td>
+<td style="text-align:left">ring strain</td>
+<td style="text-align:left">小环/中环因键角偏离正常值产生的张力</td>
+</tr>
+<tr>
+<td style="text-align:left">環状アルケン</td>
+<td style="text-align:left">环状烯烃</td>
+<td style="text-align:left">cyclic alkene</td>
+<td style="text-align:left">含环内双键的环状单体</td>
+</tr>
+<tr>
+<td style="text-align:left">二重結合の組み替え反応</td>
+<td style="text-align:left">双键重排反应</td>
+<td style="text-align:left">double bond rearrangement</td>
+<td style="text-align:left">双键位置发生异构化的反应</td>
+</tr>
+<tr>
+<td style="text-align:left">片末端生長</td>
+<td style="text-align:left">单末端生长</td>
+<td style="text-align:left">mono-end growth</td>
+<td style="text-align:left">仅一端为活性端的链增长方式</td>
+</tr>
+<tr>
+<td style="text-align:left">両末端生長型</td>
+<td style="text-align:left">双末端生长型</td>
+<td style="text-align:left">bi-end growth</td>
+<td style="text-align:left">两端同时为活性端的链增长方式</td>
+</tr>
+<tr>
+<td style="text-align:left">カルボアニオン</td>
+<td style="text-align:left">碳负离子</td>
+<td style="text-align:left">carbanion</td>
+<td style="text-align:left">带孤对电子的碳负离子（活性中心）</td>
+</tr>
+<tr>
+<td style="text-align:left">カルボカチオン</td>
+<td style="text-align:left">碳正离子</td>
+<td style="text-align:left">carbocation</td>
+<td style="text-align:left">带正电荷的碳离子（阳离子聚合活性种）</td>
+</tr>
+<tr>
+<td style="text-align:left">クーロン反発</td>
+<td style="text-align:left">库仑排斥</td>
+<td style="text-align:left">Coulomb repulsion</td>
+<td style="text-align:left">同号电荷间的静电排斥力</td>
+</tr>
+<tr>
+<td style="text-align:left">クーロン引力</td>
+<td style="text-align:left">库仑引力</td>
+<td style="text-align:left">Coulomb attraction</td>
+<td style="text-align:left">异号电荷间的静电吸引力</td>
+</tr>
+</tbody>
+</table>
+<h2>聚合物类型 · 嵌段/共混/拓扑</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">日语</th>
+<th style="text-align:left">中文</th>
+<th style="text-align:left">英文</th>
+<th style="text-align:left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">Thermo Plastic Elastomer（TPE）</td>
+<td style="text-align:left">热塑性弹性体（TPE）</td>
+<td style="text-align:left">thermoplastic elastomer</td>
+<td style="text-align:left">常温橡胶态、高温可塑成型</td>
+</tr>
+<tr>
+<td style="text-align:left">ブロック共重合体</td>
+<td style="text-align:left">嵌段共聚物</td>
+<td style="text-align:left">block copolymer</td>
+<td style="text-align:left">不同链段以共价键连接的共聚物</td>
+</tr>
+<tr>
+<td style="text-align:left">ブロック共重合</td>
+<td style="text-align:left">嵌段共聚合</td>
+<td style="text-align:left">block copolymerization</td>
+<td style="text-align:left">合成嵌段共聚物的聚合过程</td>
+</tr>
+<tr>
+<td style="text-align:left">2成分3段ブロック共重合体</td>
+<td style="text-align:left">两元三段嵌段共聚物</td>
+<td style="text-align:left">triblock copolymer (two-component)</td>
+<td style="text-align:left">ABA型三段嵌段，如SBS</td>
+</tr>
+<tr>
+<td style="text-align:left">二段/三段ブロック</td>
+<td style="text-align:left">两段/三段嵌段</td>
+<td style="text-align:left">di-/tri-block</td>
+<td style="text-align:left">嵌段数量描述</td>
+</tr>
+<tr>
+<td style="text-align:left">ブロックコポリマー</td>
+<td style="text-align:left">嵌段共聚物</td>
+<td style="text-align:left">block copolymer</td>
+<td style="text-align:left">同ブロック共重合体</td>
+</tr>
+<tr>
+<td style="text-align:left">SBS（スチレン-ブタジエン-スチレン）</td>
+<td style="text-align:left">苯乙烯-丁二烯-苯乙烯嵌段共聚物</td>
+<td style="text-align:left">styrene-butadiene-styrene</td>
+<td style="text-align:left">典型TPE材料</td>
+</tr>
+<tr>
+<td style="text-align:left">セグメント化ポリウレタン</td>
+<td style="text-align:left">嵌段聚氨酯</td>
+<td style="text-align:left">segmented polyurethane</td>
+<td style="text-align:left">软段+硬段交替的聚氨酯弹性体</td>
+</tr>
+<tr>
+<td style="text-align:left">ポリマーグリコール</td>
+<td style="text-align:left">聚合物二醇</td>
+<td style="text-align:left">polymer glycol</td>
+<td style="text-align:left">聚氨酯软段原料</td>
+</tr>
+<tr>
+<td style="text-align:left">ミクロ相分離構造</td>
+<td style="text-align:left">微相分离结构</td>
+<td style="text-align:left">microphase-separated structure</td>
+<td style="text-align:left">嵌段共聚物自组装形成纳米级相区</td>
+</tr>
+<tr>
+<td style="text-align:left">相溶化剤</td>
+<td style="text-align:left">增容剂（相容剂）</td>
+<td style="text-align:left">compatibilizer</td>
+<td style="text-align:left">改善不相容聚合物共混的界面剂</td>
+</tr>
+<tr>
+<td style="text-align:left">ポリマーブレンド</td>
+<td style="text-align:left">聚合物共混物</td>
+<td style="text-align:left">polymer blend</td>
+<td style="text-align:left">两种以上聚合物物理混合</td>
+</tr>
+<tr>
+<td style="text-align:left">ホモポリマー</td>
+<td style="text-align:left">均聚物</td>
+<td style="text-align:left">homopolymer</td>
+<td style="text-align:left">单一单体聚合而成的聚合物</td>
+</tr>
+<tr>
+<td style="text-align:left">共重合体</td>
+<td style="text-align:left">共聚物</td>
+<td style="text-align:left">copolymer</td>
+<td style="text-align:left">两种以上单体共聚的产物</td>
+</tr>
+<tr>
+<td style="text-align:left">ホモポリマーの混入</td>
+<td style="text-align:left">均聚物混入</td>
+<td style="text-align:left">homopolymer contamination</td>
+<td style="text-align:left">嵌段合成中未反应单体的均聚副产物</td>
+</tr>
+<tr>
+<td style="text-align:left">ポリオレフィンセグメント</td>
+<td style="text-align:left">聚烯烃链段</td>
+<td style="text-align:left">polyolefin segment</td>
+<td style="text-align:left">嵌段共聚物中的烯烃聚合链段</td>
+</tr>
+<tr>
+<td style="text-align:left">末端官能基化ポリオレフィン</td>
+<td style="text-align:left">末端官能团化聚烯烃</td>
+<td style="text-align:left">end-functionalized polyolefin</td>
+<td style="text-align:left">链端引入官能团的聚烯烃</td>
+</tr>
+</tbody>
+</table>
+<h2>单体名称</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">日语</th>
+<th style="text-align:left">中文</th>
+<th style="text-align:left">英文</th>
+<th style="text-align:left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">ブタジエン</td>
+<td style="text-align:left">丁二烯</td>
+<td style="text-align:left">butadiene</td>
+<td style="text-align:left">共轭二烯，SBS/B rubber原料</td>
+</tr>
+<tr>
+<td style="text-align:left">イソプレン</td>
+<td style="text-align:left">异戊二烯</td>
+<td style="text-align:left">isoprene</td>
+<td style="text-align:left">天然橡胶的单体</td>
+</tr>
+<tr>
+<td style="text-align:left">メタクリル酸メチル（MMA）</td>
+<td style="text-align:left">甲基丙烯酸甲酯（MMA）</td>
+<td style="text-align:left">methyl methacrylate</td>
+<td style="text-align:left">有机玻璃单体</td>
+</tr>
+<tr>
+<td style="text-align:left">メタクリル酸エステル</td>
+<td style="text-align:left">甲基丙烯酸酯</td>
+<td style="text-align:left">methacrylate ester</td>
+<td style="text-align:left">含甲基丙烯酸酯结构的单体类</td>
+</tr>
+<tr>
+<td style="text-align:left">アクリル酸エステル</td>
+<td style="text-align:left">丙烯酸酯</td>
+<td style="text-align:left">acrylate ester</td>
+<td style="text-align:left">含丙烯酸酯结构的单体类</td>
+</tr>
+<tr>
+<td style="text-align:left">アクリル酸エステル及びアミド</td>
+<td style="text-align:left">丙烯酸酯及酰胺</td>
+<td style="text-align:left">acrylate ester and amide</td>
+<td style="text-align:left">丙烯酸酯类与丙烯酰胺类</td>
+</tr>
+<tr>
+<td style="text-align:left">酢酸ビニル</td>
+<td style="text-align:left">乙酸乙烯酯</td>
+<td style="text-align:left">vinyl acetate</td>
+<td style="text-align:left">VAc，自由基聚合单体</td>
+</tr>
+<tr>
+<td style="text-align:left">ビニルエーテル</td>
+<td style="text-align:left">乙烯基醚</td>
+<td style="text-align:left">vinyl ether</td>
+<td style="text-align:left">阳离子聚合典型单体</td>
+</tr>
+<tr>
+<td style="text-align:left">ノルボルネン</td>
+<td style="text-align:left">降冰片烯</td>
+<td style="text-align:left">norbornene</td>
+<td style="text-align:left">ROMP典型单体</td>
+</tr>
+<tr>
+<td style="text-align:left">α-オレフィン</td>
+<td style="text-align:left">α-烯烃</td>
+<td style="text-align:left">α-olefin</td>
+<td style="text-align:left">末端双键的直链烯烃</td>
+</tr>
+<tr>
+<td style="text-align:left">共役系モノマー</td>
+<td style="text-align:left">共轭单体</td>
+<td style="text-align:left">conjugated monomer</td>
+<td style="text-align:left">双键与取代基共轭的单体</td>
+</tr>
+<tr>
+<td style="text-align:left">非共役系モノマー</td>
+<td style="text-align:left">非共轭单体</td>
+<td style="text-align:left">non-conjugated monomer</td>
+<td style="text-align:left">双键不与取代基共轭的单体</td>
+</tr>
+<tr>
+<td style="text-align:left">スチレン誘導体</td>
+<td style="text-align:left">苯乙烯衍生物</td>
+<td style="text-align:left">styrene derivative</td>
+<td style="text-align:left">含官能团的苯乙烯类单体</td>
+</tr>
+<tr>
+<td style="text-align:left">ジエンモノマー</td>
+<td style="text-align:left">二烯单体</td>
+<td style="text-align:left">diene monomer</td>
+<td style="text-align:left">含两个双键的单体</td>
+</tr>
+<tr>
+<td style="text-align:left">ブタジエン誘導体</td>
+<td style="text-align:left">丁二烯衍生物</td>
+<td style="text-align:left">butadiene derivative</td>
+<td style="text-align:left">丁二烯骨架的衍生物</td>
+</tr>
+<tr>
+<td style="text-align:left">ビニルモノマー</td>
+<td style="text-align:left">乙烯基单体</td>
+<td style="text-align:left">vinyl monomer</td>
+<td style="text-align:left">CH₂=CHX型单体</td>
+</tr>
+<tr>
+<td style="text-align:left">ビニルトリアルキルシラン</td>
+<td style="text-align:left">乙烯基三烷基硅烷</td>
+<td style="text-align:left">vinyltrialkylsilane</td>
+<td style="text-align:left">含硅保护基的乙烯基单体</td>
+</tr>
+<tr>
+<td style="text-align:left">エポキシド</td>
+<td style="text-align:left">环氧化物</td>
+<td style="text-align:left">epoxide</td>
+<td style="text-align:left">三元环醚，开环聚合单体</td>
+</tr>
+<tr>
+<td style="text-align:left">ラクトン</td>
+<td style="text-align:left">内酯</td>
+<td style="text-align:left">lactone</td>
+<td style="text-align:left">环状酯，开环聚合单体</td>
+</tr>
+</tbody>
+</table>
+<h2>聚合物名称</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">日语</th>
+<th style="text-align:left">中文</th>
+<th style="text-align:left">英文</th>
+<th style="text-align:left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">ポリTHF（ポリテトラヒドロフラン）</td>
+<td style="text-align:left">聚四氢呋喃</td>
+<td style="text-align:left">poly(THF) / poly(tetrahydrofuran)</td>
+<td style="text-align:left">THF开环聚合产物</td>
+</tr>
+<tr>
+<td style="text-align:left">ポリプロピレン</td>
+<td style="text-align:left">聚丙烯</td>
+<td style="text-align:left">polypropylene (PP)</td>
+<td style="text-align:left">丙烯聚合产物</td>
+</tr>
+<tr>
+<td style="text-align:left">ポリスチレン</td>
+<td style="text-align:left">聚苯乙烯</td>
+<td style="text-align:left">polystyrene (PS)</td>
+<td style="text-align:left">苯乙烯聚合产物</td>
+</tr>
+<tr>
+<td style="text-align:left">ポリイソプレン</td>
+<td style="text-align:left">聚异戊二烯</td>
+<td style="text-align:left">polyisoprene</td>
+<td style="text-align:left">异戊二烯聚合产物</td>
+</tr>
+<tr>
+<td style="text-align:left">ポリブタジエン</td>
+<td style="text-align:left">聚丁二烯</td>
+<td style="text-align:left">polybutadiene</td>
+<td style="text-align:left">丁二烯聚合产物</td>
+</tr>
+<tr>
+<td style="text-align:left">ポリオレフィン</td>
+<td style="text-align:left">聚烯烃</td>
+<td style="text-align:left">polyolefin</td>
+<td style="text-align:left">烯烃聚合产物的统称</td>
+</tr>
+<tr>
+<td style="text-align:left">シス-1,4-ポリイソプレン</td>
+<td style="text-align:left">顺式-1,4-聚异戊二烯</td>
+<td style="text-align:left">cis-1,4-polyisoprene</td>
+<td style="text-align:left">类天然橡胶结构</td>
+</tr>
+<tr>
+<td style="text-align:left">高シス-1,4-ポリブタジエン</td>
+<td style="text-align:left">高顺式-1,4-聚丁二烯</td>
+<td style="text-align:left">high-cis-1,4-polybutadiene</td>
+<td style="text-align:left">顺式含量极高的丁二烯橡胶</td>
+</tr>
+</tbody>
+</table>
+<h2>引发剂 · 催化剂 · 试剂</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">日语</th>
+<th style="text-align:left">中文</th>
+<th style="text-align:left">英文</th>
+<th style="text-align:left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">過酸化ベンゾイル（BPO）</td>
+<td style="text-align:left">过氧化苯甲酰（BPO）</td>
+<td style="text-align:left">benzoyl peroxide</td>
+<td style="text-align:left">自由基聚合引发剂</td>
+</tr>
+<tr>
+<td style="text-align:left">AIBN（アゾビスイソブチロニトリル）</td>
+<td style="text-align:left">偶氮二异丁腈（AIBN）</td>
+<td style="text-align:left">azobisisobutyronitrile</td>
+<td style="text-align:left">自由基聚合引发剂</td>
+</tr>
+<tr>
+<td style="text-align:left">TEMPO</td>
+<td style="text-align:left">2,2,6,6-四甲基哌啶-N-氧基（TEMPO）</td>
+<td style="text-align:left">2,2,6,6-tetramethylpiperidine-N-oxyl</td>
+<td style="text-align:left">NMP稳定自由基</td>
+</tr>
+<tr>
+<td style="text-align:left">アルコキシアミン</td>
+<td style="text-align:left">烷氧胺</td>
+<td style="text-align:left">alkoxyamine</td>
+<td style="text-align:left">NMP引发剂/调控剂</td>
+</tr>
+<tr>
+<td style="text-align:left">ハロゲン化アルキル</td>
+<td style="text-align:left">烷基卤化物</td>
+<td style="text-align:left">alkyl halide</td>
+<td style="text-align:left">ATRP引发剂</td>
+</tr>
+<tr>
+<td style="text-align:left">ジチオエステル</td>
+<td style="text-align:left">二硫代酯</td>
+<td style="text-align:left">dithioester</td>
+<td style="text-align:left">RAFT链转移剂</td>
+</tr>
+<tr>
+<td style="text-align:left">ジチオカルバメート</td>
+<td style="text-align:left">二硫代氨基甲酸酯</td>
+<td style="text-align:left">dithiocarbamate</td>
+<td style="text-align:left">RAFT链转移剂</td>
+</tr>
+<tr>
+<td style="text-align:left">ヨウ化水素（HI）</td>
+<td style="text-align:left">碘化氢（HI）</td>
+<td style="text-align:left">hydrogen iodide</td>
+<td style="text-align:left">阳离子活性聚合引发剂</td>
+</tr>
+<tr>
+<td style="text-align:left">ケテンシリルアセタール</td>
+<td style="text-align:left">烯酮硅缩醛</td>
+<td style="text-align:left">ketene silyl acetal</td>
+<td style="text-align:left">GTP引发剂</td>
+</tr>
+<tr>
+<td style="text-align:left">トリメチルシリル基</td>
+<td style="text-align:left">三甲基硅烷基</td>
+<td style="text-align:left">trimethylsilyl group</td>
+<td style="text-align:left">-Si(CH₃)₃，GTP转移基团</td>
+</tr>
+<tr>
+<td style="text-align:left">バイフルオライドイオン（HF₂⁻）</td>
+<td style="text-align:left">二氟氢根离子（HF₂⁻）</td>
+<td style="text-align:left">bifluoride ion</td>
+<td style="text-align:left">GTP催化剂</td>
+</tr>
+<tr>
+<td style="text-align:left">ポルフィリン錯体</td>
+<td style="text-align:left">卟啉配合物</td>
+<td style="text-align:left">porphyrin complex</td>
+<td style="text-align:left">不灭聚合催化剂</td>
+</tr>
+<tr>
+<td style="text-align:left">ナトリウムナフタレン</td>
+<td style="text-align:left">钠萘</td>
+<td style="text-align:left">sodium naphthalene</td>
+<td style="text-align:left">经典阴离子聚合双官能引发剂</td>
+</tr>
+<tr>
+<td style="text-align:left">ブチルリチウム（BuLi）</td>
+<td style="text-align:left">正丁基锂（BuLi）</td>
+<td style="text-align:left">n-butyllithium</td>
+<td style="text-align:left">最常用的阴离子聚合引发剂</td>
+</tr>
+<tr>
+<td style="text-align:left">有機ホウ素化合物</td>
+<td style="text-align:left">有机硼化合物</td>
+<td style="text-align:left">organoboron compound</td>
+<td style="text-align:left">新型引发/催化体系</td>
+</tr>
+<tr>
+<td style="text-align:left">TMEDA</td>
+<td style="text-align:left">N,N,N',N'-四甲基乙二胺（TMEDA）</td>
+<td style="text-align:left">N,N,N',N'-tetramethylethylenediamine</td>
+<td style="text-align:left">有机锂的配位添加剂</td>
+</tr>
+<tr>
+<td style="text-align:left">THF（テトラヒドロフラン）</td>
+<td style="text-align:left">四氢呋喃（THF）</td>
+<td style="text-align:left">tetrahydrofuran</td>
+<td style="text-align:left">阴离子聚合常用极性溶剂</td>
+</tr>
+<tr>
+<td style="text-align:left">炭化水素溶媒</td>
+<td style="text-align:left">烃类溶剂</td>
+<td style="text-align:left">hydrocarbon solvent</td>
+<td style="text-align:left">非极性溶剂，如环己烷</td>
+</tr>
+<tr>
+<td style="text-align:left">トルエン</td>
+<td style="text-align:left">甲苯</td>
+<td style="text-align:left">toluene</td>
+<td style="text-align:left">芳香烃溶剂</td>
+</tr>
+<tr>
+<td style="text-align:left">遷移金属錯体</td>
+<td style="text-align:left">过渡金属配合物</td>
+<td style="text-align:left">transition metal complex</td>
+<td style="text-align:left">ATRP/ROMP催化剂</td>
+</tr>
+<tr>
+<td style="text-align:left">活性化剤</td>
+<td style="text-align:left">活化剂</td>
+<td style="text-align:left">activator</td>
+<td style="text-align:left">将休眠种转化为活性种的助剂</td>
+</tr>
+<tr>
+<td style="text-align:left">銅/ビピリジル錯体</td>
+<td style="text-align:left">铜/联吡啶配合物</td>
+<td style="text-align:left">copper/bipyridyl complex</td>
+<td style="text-align:left">ATRP催化体系</td>
+</tr>
+<tr>
+<td style="text-align:left">ルテニウム/ホスフィン系</td>
+<td style="text-align:left">钌/膦体系</td>
+<td style="text-align:left">ruthenium/phosphine system</td>
+<td style="text-align:left">ROMP催化体系</td>
+</tr>
+<tr>
+<td style="text-align:left">RuCl₂(PPh₃)₃</td>
+<td style="text-align:left">三(三苯基膦)二氯化钌</td>
+<td style="text-align:left">tris(triphenylphosphine)ruthenium(II) dichloride</td>
+<td style="text-align:left">ROMP催化剂</td>
+</tr>
+<tr>
+<td style="text-align:left">RuCl₃(PPh₃)₃</td>
+<td style="text-align:left">三(三苯基膦)三氯化钌</td>
+<td style="text-align:left">tris(triphenylphosphine)ruthenium(III) trichloride</td>
+<td style="text-align:left">ROMP催化剂</td>
+</tr>
+<tr>
+<td style="text-align:left">金属カルベン</td>
+<td style="text-align:left">金属卡宾</td>
+<td style="text-align:left">metal carbene</td>
+<td style="text-align:left">ROMP活性种</td>
+</tr>
+<tr>
+<td style="text-align:left">ルテニウム錯体</td>
+<td style="text-align:left">钌配合物</td>
+<td style="text-align:left">ruthenium complex</td>
+<td style="text-align:left">ROMP常用催化剂</td>
+</tr>
+<tr>
+<td style="text-align:left">タングステン錯体</td>
+<td style="text-align:left">钨配合物</td>
+<td style="text-align:left">tungsten complex</td>
+<td style="text-align:left">早期ROMP催化剂</td>
+</tr>
+<tr>
+<td style="text-align:left">Ziegler触媒</td>
+<td style="text-align:left">齐格勒催化剂</td>
+<td style="text-align:left">Ziegler catalyst</td>
+<td style="text-align:left">配位聚合经典催化剂</td>
+</tr>
+<tr>
+<td style="text-align:left">Natta触媒</td>
+<td style="text-align:left">纳塔催化剂</td>
+<td style="text-align:left">Natta catalyst</td>
+<td style="text-align:left">立构规整聚合催化剂</td>
+</tr>
+<tr>
+<td style="text-align:left">立体規則性</td>
+<td style="text-align:left">立构规整性</td>
+<td style="text-align:left">stereoregularity / tacticity</td>
+<td style="text-align:left">手性中心空间排列的规整程度</td>
+</tr>
+</tbody>
+</table>
+<h2>补充术语（来自原始资料）</h2>
+<h3>平井（第1講）相关</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">日语</th>
+<th style="text-align:left">中文</th>
+<th style="text-align:left">英文</th>
+<th style="text-align:left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">ブレークシール</td>
+<td style="text-align:left">break seal（易碎封口）</td>
+<td style="text-align:left">break seal</td>
+<td style="text-align:left">高真空线密封装置</td>
+</tr>
+<tr>
+<td style="text-align:left">円偏光発光</td>
+<td style="text-align:left">圆偏振发光</td>
+<td style="text-align:left">circularly polarized luminescence (CPL)</td>
+<td style="text-align:left">手性发光材料的不对称发光现象</td>
+</tr>
+<tr>
+<td style="text-align:left">リソグラフィー基盤材料</td>
+<td style="text-align:left">光刻基板材料</td>
+<td style="text-align:left">lithography substrate material</td>
+<td style="text-align:left">嵌段共聚物定向自组装的应用</td>
+</tr>
+<tr>
+<td style="text-align:left">アタクチック</td>
+<td style="text-align:left">无规</td>
+<td style="text-align:left">atactic</td>
+<td style="text-align:left">立构规整性三种基本构型之一</td>
+</tr>
+</tbody>
+</table>
+<h3>工藤（第2講）相关</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">日语</th>
+<th style="text-align:left">中文</th>
+<th style="text-align:left">英文</th>
+<th style="text-align:left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">拡張開環重合</td>
+<td style="text-align:left">扩环聚合</td>
+<td style="text-align:left">ring-expansion polymerization</td>
+<td style="text-align:left">环状引发剂直接吃单体，始终保持环状</td>
+</tr>
+<tr>
+<td style="text-align:left">絡み合い</td>
+<td style="text-align:left">链缠结</td>
+<td style="text-align:left">entanglement</td>
+<td style="text-align:left">高分子链之间的拓扑约束</td>
+</tr>
+<tr>
+<td style="text-align:left">コア架橋法</td>
+<td style="text-align:left">核交联法（核胶法）</td>
+<td style="text-align:left">core cross-linking method</td>
+<td style="text-align:left">星形聚合物合成方法之一</td>
+</tr>
+<tr>
+<td style="text-align:left">高密度官能基化</td>
+<td style="text-align:left">高密度官能团化</td>
+<td style="text-align:left">high-density functionalization</td>
+<td style="text-align:left">端基/臂端密集引入功能基团</td>
+</tr>
+<tr>
+<td style="text-align:left">応力緩和</td>
+<td style="text-align:left">应力松弛</td>
+<td style="text-align:left">stress relaxation</td>
+<td style="text-align:left">恒定形变下应力随时间衰减</td>
+</tr>
+</tbody>
+</table>
+<h3>石曽根（第3講）相关</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">日语</th>
+<th style="text-align:left">中文</th>
+<th style="text-align:left">英文</th>
+<th style="text-align:left">说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">スチレン誘導体</td>
+<td style="text-align:left">苯乙烯衍生物</td>
+<td style="text-align:left">styrene derivative</td>
+<td style="text-align:left">含官能团的苯乙烯类单体</td>
+</tr>
+<tr>
+<td style="text-align:left">エキソメチレンモノマー</td>
+<td style="text-align:left">外亚甲基单体</td>
+<td style="text-align:left">exomethylene monomer</td>
+<td style="text-align:left">双键末端位于环外的亚甲基结构单体</td>
+</tr>
+<tr>
+<td style="text-align:left">交互共重合</td>
+<td style="text-align:left">交替共聚</td>
+<td style="text-align:left">alternating copolymerization</td>
+<td style="text-align:left">两种单体交替排列的共聚反应</td>
+</tr>
+<tr>
+<td style="text-align:left">シーケンス制御</td>
+<td style="text-align:left">序列控制</td>
+<td style="text-align:left">sequence control</td>
+<td style="text-align:left">精确调控单体沿链排列顺序</td>
+</tr>
+<tr>
+<td style="text-align:left">周期共重合体</td>
+<td style="text-align:left">周期共聚物</td>
+<td style="text-align:left">periodic copolymer</td>
+<td style="text-align:left">单体以固定周期重复排列的共聚物</td>
+</tr>
+<tr>
+<td style="text-align:left">配列制御高分子</td>
+<td style="text-align:left">定序高分子</td>
+<td style="text-align:left">sequence-regulated polymer</td>
+<td style="text-align:left">类DNA精确序列的高分子</td>
+</tr>
+<tr>
+<td style="text-align:left">官能基共存</td>
+<td style="text-align:left">官能团兼容</td>
+<td style="text-align:left">functional group compatibility</td>
+<td style="text-align:left">极性官能团在阴离子条件下共存</td>
+</tr>
+<tr>
+<td style="text-align:left">ハロゲン</td>
+<td style="text-align:left">卤素</td>
+<td style="text-align:left">halogen</td>
+<td style="text-align:left">F/Cl/Br/I 等卤族元素</td>
+</tr>
+<tr>
+<td style="text-align:left">カルボニル基</td>
+<td style="text-align:left">羰基</td>
+<td style="text-align:left">carbonyl group</td>
+<td style="text-align:left">&gt;C=O，阴离子聚合中的"禁忌"官能团</td>
+</tr>
+<tr>
+<td style="text-align:left">保護基</td>
+<td style="text-align:left">保护基</td>
+<td style="text-align:left">protecting group</td>
+<td style="text-align:left">暂时保护活泼官能团的化学基团</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<blockquote>💡 同传时打开此页作为第一屏，其他页面按话题随时切换。对于中低频术语，按话题跳转 <a href="./01-聚合反应基础.html">01-聚合反应基础</a>、<a href="./02-阴离子聚合专论.html">02-阴离子聚合专论</a>、<a href="./03-高分子结构.html">03-高分子结构</a>、<a href="./04-表征技术.html">04-表征技术</a>。遇到陷阱词，切换到 <a href="./05-中日术语陷阱.html">05-中日术语陷阱</a>。</blockquote>
+</main>
+<script>
+const SEARCH_INDEX = [{"title":"阴离子聚合知识库","path":"README.html","category":".","dir":"."},{"title":"AGENTS.md — AI 助手行为说明书","path":"agents.html","category":".","dir":"."},{"title":"高频速查表","path":"glossary/00-高频速查表.html","category":"术语库","dir":"glossary"},{"title":"聚合反应基础","path":"glossary/01-聚合反应基础.html","category":"术语库","dir":"glossary"},{"title":"阴离子聚合专论","path":"glossary/02-阴离子聚合专论.html","category":"术语库","dir":"glossary"},{"title":"高分子结构","path":"glossary/03-高分子结构.html","category":"术语库","dir":"glossary"},{"title":"表征技术","path":"glossary/04-表征技术.html","category":"术语库","dir":"glossary"},{"title":"中日术语陷阱","path":"glossary/05-中日术语陷阱.html","category":"术语库","dir":"glossary"},{"title":"阴离子聚合三语词典（历史版本 · 通俗解释版）","path":"glossary/阴离子聚合三语词典.html","category":"术语库","dir":"glossary"},{"title":"AndTech 讲座信息","path":"raw/AndTech讲座信息.html","category":"原始资料","dir":"raw"},{"title":"原始资料（只读）","path":"raw/README.html","category":"原始资料","dir":"raw"},{"title":"原始资料：三场讲座知识点汇总","path":"raw/原始资料·三场讲座知识点汇总.html","category":"原始资料","dir":"raw"},{"title":"阴离子聚合领域 · 结构化思维导图","path":"raw/阴离子聚合思维导图.html","category":"原始资料","dir":"raw"},{"title":"阴离子聚合领域知识——研究整理","path":"raw/阴离子聚合领域知识研究整理.html","category":"原始资料","dir":"raw"},{"title":"一次结构","path":"wiki/concepts/一次结构.html","category":"核心概念","dir":"wiki/concepts"},{"title":"共聚反应","path":"wiki/concepts/共聚反应.html","category":"核心概念","dir":"wiki/concepts"},{"title":"分子量与分子量分布","path":"wiki/concepts/分子量与分子量分布.html","category":"核心概念","dir":"wiki/concepts"},{"title":"圆偏振发光（CPL）","path":"wiki/concepts/圆偏振发光.html","category":"核心概念","dir":"wiki/concepts"},{"title":"外亚甲基单体","path":"wiki/concepts/外亚甲基单体.html","category":"核心概念","dir":"wiki/concepts"},{"title":"官能团兼容","path":"wiki/concepts/官能团兼容.html","category":"核心概念","dir":"wiki/concepts"},{"title":"嵌段共聚物自组装","path":"wiki/concepts/嵌段共聚物自组装.html","category":"核心概念","dir":"wiki/concepts"},{"title":"序列控制","path":"wiki/concepts/序列控制.html","category":"核心概念","dir":"wiki/concepts"},{"title":"开环聚合","path":"wiki/concepts/开环聚合.html","category":"核心概念","dir":"wiki/concepts"},{"title":"异端基遥爪聚合物","path":"wiki/concepts/异端基遥爪聚合物.html","category":"核心概念","dir":"wiki/concepts"},{"title":"引发体系概览","path":"wiki/concepts/引发体系概览.html","category":"核心概念","dir":"wiki/concepts"},{"title":"引发剂","path":"wiki/concepts/引发剂.html","category":"核心概念","dir":"wiki/concepts"},{"title":"扩环聚合","path":"wiki/concepts/扩环聚合.html","category":"核心概念","dir":"wiki/concepts"},{"title":"拓扑结构（非直链高分子）","path":"wiki/concepts/拓扑结构.html","category":"核心概念","dir":"wiki/concepts"},{"title":"星形聚合物","path":"wiki/concepts/星形聚合物.html","category":"核心概念","dir":"wiki/concepts"},{"title":"核胶法","path":"wiki/concepts/核胶法.html","category":"核心概念","dir":"wiki/concepts"},{"title":"活性阴离子聚合","path":"wiki/concepts/活性阴离子聚合.html","category":"核心概念","dir":"wiki/concepts"},{"title":"流变学特性","path":"wiki/concepts/流变学特性.html","category":"核心概念","dir":"wiki/concepts"},{"title":"玻璃化转变温度","path":"wiki/concepts/玻璃化转变温度.html","category":"核心概念","dir":"wiki/concepts"},{"title":"碳阴离子","path":"wiki/concepts/碳阴离子.html","category":"核心概念","dir":"wiki/concepts"},{"title":"立构规整性","path":"wiki/concepts/立构规整性.html","category":"核心概念","dir":"wiki/concepts"},{"title":"缩聚反应","path":"wiki/concepts/缩聚反应.html","category":"核心概念","dir":"wiki/concepts"},{"title":"自交替聚合","path":"wiki/concepts/自交替聚合.html","category":"核心概念","dir":"wiki/concepts"},{"title":"表征技术总览","path":"wiki/concepts/表征技术总览.html","category":"核心概念","dir":"wiki/concepts"},{"title":"连锁聚合","path":"wiki/concepts/连锁聚合.html","category":"核心概念","dir":"wiki/concepts"},{"title":"遥爪聚合物","path":"wiki/concepts/遥爪聚合物.html","category":"核心概念","dir":"wiki/concepts"},{"title":"链转移反应","path":"wiki/concepts/链转移反应.html","category":"核心概念","dir":"wiki/concepts"},{"title":"闭环反应","path":"wiki/concepts/闭环反应.html","category":"核心概念","dir":"wiki/concepts"},{"title":"AndTech","path":"wiki/entities/AndTech.html","category":"实体","dir":"wiki/entities"},{"title":"Break Seal","path":"wiki/entities/Break-Seal.html","category":"实体","dir":"wiki/entities"},{"title":"Schlenk 瓶","path":"wiki/entities/Schlenk瓶.html","category":"实体","dir":"wiki/entities"},{"title":"p-二乙烯基苯","path":"wiki/entities/p-二乙烯基苯.html","category":"实体","dir":"wiki/entities"},{"title":"α-亚甲基-γ-丁内酯","path":"wiki/entities/α-亚甲基-γ-丁内酯.html","category":"实体","dir":"wiki/entities"},{"title":"工藤 宏人","path":"wiki/entities/工藤宏人.html","category":"实体","dir":"wiki/entities"},{"title":"平井 智康","path":"wiki/entities/平井智康.html","category":"实体","dir":"wiki/entities"},{"title":"石曽根 隆","path":"wiki/entities/石曽根隆.html","category":"实体","dir":"wiki/entities"},{"title":"金刚烷","path":"wiki/entities/金刚烷.html","category":"实体","dir":"wiki/entities"},{"title":"三位学者研究对比","path":"wiki/syntheses/三位学者研究对比.html","category":"综合主题","dir":"wiki/syntheses"},{"title":"从聚合控制到功能材料","path":"wiki/syntheses/从聚合控制到功能材料.html","category":"综合主题","dir":"wiki/syntheses"},{"title":"阴离子聚合技术演进","path":"wiki/syntheses/阴离子聚合技术演进.html","category":"综合主题","dir":"wiki/syntheses"},{"title":"阴离子聚合机理综述","path":"wiki/syntheses/阴离子聚合机理综述.html","category":"综合主题","dir":"wiki/syntheses"},{"title":"阴离子聚合知识图谱","path":"wiki/syntheses/阴离子聚合知识图谱.html","category":"综合主题","dir":"wiki/syntheses"}];
+
+(function(){
+  const input = document.getElementById('pageSearch');
+  const results = document.getElementById('searchResults');
+  if (!input || !results) return;
+
+  function buildResults(query) {
+    if (!query || query.trim().length < 1) { results.style.display = 'none'; results.innerHTML = ''; return; }
+    const q = query.toLowerCase();
+    const matched = [];
+    for (const page of SEARCH_INDEX) {
+      const titleLow = page.title.toLowerCase();
+      const catLow = page.category.toLowerCase();
+      let score = 0;
+      if (titleLow === q) score = 100;
+      else if (titleLow.startsWith(q)) score = 80;
+      else if (titleLow.includes(q)) score = 60;
+      else if (catLow.includes(q)) score = 30;
+      if (score > 0) matched.push({ ...page, score });
+    }
+    matched.sort((a, b) => b.score - a.score);
+    const top = matched.slice(0, 12);
+    if (top.length === 0) {
+      results.innerHTML = '<div class="sr-empty">没有找到匹配的页面</div>';
+    } else {
+      results.innerHTML = top.map(p =>
+        '<a class="sr-item" href="../' + p.path + '">' +
+        '<span class="sr-title">' + p.title + '</span>' +
+        '<span class="sr-cat">' + p.category + '</span></a>'
+      ).join('');
+    }
+    results.style.display = 'block';
+  }
+
+  input.addEventListener('input', function() { buildResults(this.value); });
+  input.addEventListener('focus', function() { if (this.value) buildResults(this.value); });
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.search-box')) { results.style.display = 'none'; }
+  });
+})();
+
+// 汉堡菜单 — 移动端侧边栏
+(function(){
+  const btn = document.getElementById('hamburgerBtn');
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('sidebarBackdrop');
+  if (!btn || !sidebar || !backdrop) return;
+
+  function openSidebar() {
+    sidebar.classList.add('open');
+    btn.classList.add('open');
+    backdrop.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    btn.classList.remove('open');
+    backdrop.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  btn.addEventListener('click', function() {
+    sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+  });
+  backdrop.addEventListener('click', closeSidebar);
+
+  // 点击侧边栏中的链接后自动关闭
+  sidebar.addEventListener('click', function(e) {
+    if (e.target.tagName === 'A') {
+      setTimeout(closeSidebar, 200);
+    }
+  });
+
+  // 如果屏幕宽度变化（如旋转），关闭侧边栏
+  window.addEventListener('resize', function() {
+    if (window.innerWidth > 768) closeSidebar();
+  });
+})();
+</script>
+</body>
+</html>

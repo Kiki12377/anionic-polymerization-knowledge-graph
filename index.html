@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阴离子聚合知识库</title>
+<style>
+/* ==========================================
+   阴离子聚合知识库 — 设计系统（首页）
+   ========================================== */
+:root {
+  --primary: #1a56db;
+  --primary-light: #e8f0fe;
+  --primary-dark: #103c9e;
+  --accent-warm: #c2410c;
+  --accent-warm-light: #fff7ed;
+  --accent-green: #15803d;
+  --accent-green-light: #f0fdf4;
+  --bg: #f8fafc;
+  --bg-card: #ffffff;
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --border: #e2e8f0;
+  --border-light: #f1f5f9;
+  --sidebar-bg: #0f172a;
+  --sidebar-text: #cbd5e1;
+  --sidebar-text-dim: #64748b;
+  --sidebar-hover: #1e293b;
+  --sidebar-active: #1a56db;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "SF Mono", "Menlo", "Monaco", "Consolas", "JetBrains Mono", monospace;
+  --radius: 8px;
+  --radius-sm: 5px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text);
+  background: var(--bg);
+  display: flex;
+  min-height: 100vh;
+}
+
+/* 侧边栏 — 深色主题 */
+.sidebar {
+  width: 260px; min-width: 260px;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-text);
+  padding: 24px 0;
+  overflow-y: auto;
+  position: sticky; top: 0;
+  height: 100vh;
+  font-size: 13px;
+  border-right: 1px solid rgba(255,255,255,0.06);
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+
+.sidebar-header {
+  padding: 0 20px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 8px;
+}
+.sidebar-logo {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none !important; color: #fff !important;
+  font-weight: 700; font-size: 15px; letter-spacing: -0.01em;
+}
+.sidebar-logo .logo-icon {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.sidebar-subtitle {
+  font-size: 11px; color: var(--sidebar-text-dim);
+  margin-top: 4px; padding-left: 42px;
+  letter-spacing: 0.03em; text-transform: uppercase;
+}
+
+.sidebar-section { padding: 8px 20px; }
+.sidebar ul { list-style: none; padding: 0; }
+.sidebar li { margin: 0; }
+.sidebar li a {
+  display: block; padding: 6px 12px; border-radius: var(--radius-sm);
+  color: var(--sidebar-text); text-decoration: none;
+  transition: all 0.15s; font-size: 13px; line-height: 1.4;
+}
+.sidebar li a:hover { background: var(--sidebar-hover); color: #e2e8f0; }
+.sidebar li a.active { background: var(--sidebar-active); color: #fff; font-weight: 600; }
+.sidebar .nav-dir {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; color: var(--sidebar-text-dim);
+  padding: 14px 0 4px 0;
+}
+.sidebar .nav-dir:first-child { padding-top: 0; }
+
+/* 主内容区 */
+.main {
+  flex: 1; min-width: 0; max-width: 860px;
+  padding: 36px 48px 80px;
+}
+
+/* ==========================================
+   Hero 区
+   ========================================== */
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 40%, #1a56db 100%);
+  color: #fff;
+  padding: 40px 44px;
+  border-radius: 14px;
+  margin-bottom: 36px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -40px;
+  width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero h1 {
+  font-size: 2.2em; font-weight: 800;
+  color: #fff; margin-bottom: 0.15em;
+  letter-spacing: -0.02em; border: none; padding: 0;
+  position: relative; z-index: 1;
+}
+.hero h1::after { display: none; }
+.hero .hero-desc {
+  font-size: 1.05em; color: rgba(255,255,255,0.8);
+  max-width: 600px; line-height: 1.6;
+  position: relative; z-index: 1;
+}
+.hero .hero-tags {
+  display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.hero .hero-tag {
+  font-size: 0.8em; padding: 4px 14px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.85);
+}
+
+/* ==========================================
+   可折叠目录导航
+   ========================================== */
+.toc-container {
+  margin-bottom: 20px;
+}
+.toc-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s;
+}
+.toc-section:hover {
+  box-shadow: var(--shadow);
+}
+.toc-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  text-align: left;
+  color: var(--text);
+  transition: background 0.15s;
+  position: relative;
+}
+.toc-header:hover {
+  background: #f8fafc;
+}
+.toc-header-icon {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  background: color-mix(in srgb, var(--toc-color) 10%, transparent);
+  flex-shrink: 0;
+}
+.toc-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 80px;
+}
+.toc-header-title {
+  font-weight: 700;
+  font-size: 1em;
+  color: #0f172a;
+}
+.toc-header-count {
+  font-size: 0.75em;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.toc-header-desc {
+  flex: 1;
+  font-size: 0.8em;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.toc-chevron {
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+.toc-header[aria-expanded="true"] .toc-chevron {
+  transform: rotate(180deg);
+}
+.toc-header[aria-expanded="true"] {
+  border-bottom: 1px solid var(--border);
+}
+.toc-body {
+  padding: 16px 20px;
+  background: #fafbfc;
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 6px;
+}
+.toc-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: var(--radius-sm);
+  text-decoration: none !important;
+  font-size: 0.85em;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+  border: 1px solid transparent;
+}
+.toc-item:hover {
+  background: #fff;
+  border-color: var(--border);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+.toc-item-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+.toc-item:hover .toc-item-dot {
+  opacity: 1;
+}
+.toc-item-name {
+  line-height: 1.4;
+}
+
+/* ==========================================
+   快速导航卡片
+   ========================================== */
+.quick-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 28px 0;
+}
+.quick-nav-item {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg-card); border: 1px solid var(--border);
+  padding: 14px 16px; border-radius: var(--radius);
+  text-decoration: none !important;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.2s;
+}
+.quick-nav-item:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+  border-color: var(--primary);
+}
+.quick-nav-item .nav-icon {
+  width: 36px; height: 36px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.quick-nav-item .nav-label {
+  font-size: 0.85em; font-weight: 600;
+  color: var(--text); line-height: 1.3;
+}
+
+/* ==========================================
+   学者卡片
+   ========================================== */
+.section-title {
+  font-size: 1.15em; font-weight: 700;
+  color: var(--text); margin: 36px 0 16px;
+  padding-left: 12px; border-left: 3px solid var(--primary);
+}
+.scholar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px; margin-bottom: 36px;
+}
+.scholar-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+.scholar-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.scholar-card .scholar-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; margin-bottom: 12px;
+}
+.scholar-card .name {
+  font-weight: 700; font-size: 1.1em;
+  color: #0f172a; margin-bottom: 2px;
+}
+.scholar-card .name a { color: inherit; text-decoration: none; border: none; }
+.scholar-card .name a:hover { color: var(--primary); }
+.scholar-card .affiliation {
+  font-size: 0.82em; color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.scholar-card .direction {
+  font-size: 0.88em; color: var(--text-secondary);
+  line-height: 1.6;
+}
+.scholar-card .lab-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  margin-top: 12px; font-size: 0.82em;
+  color: var(--primary);
+  border: 1px solid var(--primary-light);
+  padding: 5px 14px; border-radius: 20px;
+  transition: all 0.15s; text-decoration: none;
+}
+.scholar-card .lab-link:hover {
+  background: var(--primary); color: #fff;
+}
+
+/* ==========================================
+   模块卡片
+   ========================================== */
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px; margin-bottom: 36px;
+}
+.module-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s;
+}
+.module-card:hover { box-shadow: var(--shadow); }
+.module-card .mod-num {
+  display: inline-block;
+  font-size: 0.7em; font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 2px 8px; border-radius: 10px;
+  margin-bottom: 8px;
+}
+.module-card h3 {
+  margin-top: 0; font-size: 1.05em;
+  color: #0f172a; margin-bottom: 6px;
+}
+.module-card .mod-links {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-top: 10px;
+}
+.module-card .mod-links a {
+  font-size: 0.82em; color: var(--primary);
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  transition: all 0.15s; text-decoration: none;
+}
+.module-card .mod-links a:hover {
+  background: var(--primary-light);
+  border-color: var(--primary);
+}
+
+/* ==========================================
+   术语库卡片
+   ========================================== */
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px; margin: 16px 0 32px;
+}
+.glossary-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  text-decoration: none !important;
+  transition: all 0.2s;
+  display: flex; align-items: center; gap: 10px;
+}
+.glossary-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+  border-color: var(--primary);
+}
+.glossary-card .g-icon {
+  font-size: 20px; flex-shrink: 0;
+}
+.glossary-card .g-info .g-name {
+  font-weight: 600; font-size: 0.9em; color: var(--text);
+}
+.glossary-card .g-info .g-desc {
+  font-size: 0.78em; color: var(--text-muted);
+}
+
+/* 信息栏 */
+.info-bar {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  margin: 32px 0;
+}
+.info-item {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 10px 16px; border-radius: var(--radius);
+  font-size: 0.85em; color: var(--text-secondary);
+  box-shadow: var(--shadow-sm);
+}
+.info-item .info-num {
+  font-weight: 700; font-size: 1.2em; color: var(--primary);
+}
+
+/* ==========================================
+   概念卡片墙
+   ========================================== */
+.concept-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  margin-bottom: 36px;
+}
+.concept-card {
+  display: block;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+  text-decoration: none !important;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.concept-card::after {
+  content: '↗';
+  position: absolute;
+  top: 14px; right: 16px;
+  font-size: 13px;
+  color: var(--text-muted);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.concept-card:hover {
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  transform: translateY(-3px);
+  border-color: #93c5fd;
+}
+.concept-card:hover::after {
+  opacity: 1;
+}
+.cc-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.cc-icon {
+  width: 32px; height: 32px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.cc-tag {
+  font-size: 0.72em;
+  font-weight: 600;
+  padding: 2px 10px;
+  border-radius: 12px;
+  letter-spacing: 0.02em;
+}
+.cc-name {
+  font-weight: 700;
+  font-size: 1.05em;
+  color: #0f172a;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.cc-jp {
+  font-size: 0.78em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+  font-family: "Hiragino Kaku Gothic Pro", "Noto Sans JP", sans-serif;
+}
+.cc-en {
+  font-size: 0.74em;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 8px;
+}
+.cc-desc {
+  font-size: 0.82em;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+/* 排版 */
+h1 { font-size: 2em; font-weight: 800; color: #0f172a; margin-bottom: 0.4em; letter-spacing: -0.02em; line-height: 1.3; }
+h2 { font-size: 1.45em; font-weight: 700; color: #1e293b; margin-top: 2em; margin-bottom: 0.6em; padding-left: 12px; border-left: 3px solid var(--primary); }
+h3 { font-size: 1.15em; font-weight: 600; color: #334155; margin-top: 1.6em; margin-bottom: 0.5em; }
+p { margin-bottom: 1em; color: #334155; }
+a { color: var(--primary); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.15s; }
+a:hover { border-bottom-color: var(--primary); }
+blockquote {
+  border-left: 3px solid var(--primary); margin: 1.4em 0;
+  padding: 14px 20px; background: var(--primary-light);
+  color: #1e40af; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.95em;
+}
+code {
+  background: #f1f5f9; color: #be123c;
+  padding: 2px 7px; border-radius: 3px;
+  font-size: 0.88em; font-family: var(--font-mono);
+  border: 1px solid #e2e8f0;
+}
+pre {
+  background: #1e293b; color: #f1f5f9;
+  padding: 18px 22px; border-radius: var(--radius);
+  overflow-x: auto; margin: 1.2em 0;
+  font-size: 0.88em; line-height: 1.6;
+  box-shadow: var(--shadow);
+}
+pre code { background: none; color: #f1f5f9; padding: 0; border: none; }
+pre p, pre span, pre a, pre strong, pre em, pre li { color: #f1f5f9; }
+pre h1, pre h2, pre h3, pre h4 { color: #fff; }
+pre a { color: #93c5fd; border-bottom-color: #93c5fd; }
+pre a:hover { color: #bfdbfe; }
+table {
+  width: 100%; border-collapse: collapse;
+  margin: 1.4em 0; font-size: 0.92em;
+  border-radius: var(--radius); border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm); overflow: hidden;
+}
+thead th {
+  background: #f8fafc; font-weight: 700; font-size: 0.85em;
+  text-transform: uppercase; letter-spacing: 0.03em;
+  color: var(--text-secondary); padding: 12px 16px;
+  text-align: left; border-bottom: 2px solid var(--border);
+}
+tbody td { padding: 10px 16px; border-bottom: 1px solid var(--border-light); }
+tbody tr:hover td { background: #f8fafc; }
+hr { border: none; height: 1px; background: var(--border); margin: 2.5em 0; }
+img { max-width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
+.unresolved-link { color: var(--text-muted); font-style: italic; }
+
+/* ==========================================
+   使用引导动画系统
+   ========================================== */
+.guide-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  display: none;
+  transition: background 0.4s ease;
+}
+.guide-spotlight {
+  position: fixed;
+  z-index: 9991;
+  display: none;
+  pointer-events: none;
+  box-shadow: 0 0 0 9999px rgba(0,0,0,0.35);
+  border-radius: 12px;
+  transition: all 0.45s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+}
+@keyframes spotlightPulse {
+  0%, 100% { box-shadow: 0 0 0 9999px rgba(0,0,0,0.35), 0 0 0 0 rgba(26,86,219,0.5); }
+  50% { box-shadow: 0 0 0 9999px rgba(0,0,0,0.35), 0 0 0 8px rgba(26,86,219,0.15); }
+}
+.guide-popup {
+  position: fixed;
+  z-index: 10000;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06);
+  padding: 32px 36px;
+  max-width: 420px;
+  min-width: 320px;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s ease, top 0.45s cubic-bezier(0.25, 0.8, 0.25, 1.2), left 0.45s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+  font-family: var(--font-sans);
+}
+/* 弹出框箭头 */
+.guide-popup[data-arrow="bottom"]::after {
+  content: ''; position: absolute;
+  bottom: -10px; left: 50%; transform: translateX(-50%);
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #fff;
+  filter: drop-shadow(0 3px 3px rgba(0,0,0,0.08));
+}
+.guide-popup[data-arrow="top"]::after {
+  content: ''; position: absolute;
+  top: -10px; left: 50%; transform: translateX(-50%);
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 10px solid #fff;
+  filter: drop-shadow(0 -2px 3px rgba(0,0,0,0.06));
+}
+.guide-popup[data-arrow="left"]::after {
+  content: ''; position: absolute;
+  left: -10px; top: 50%; transform: translateY(-50%);
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-right: 10px solid #fff;
+  filter: drop-shadow(-2px 0 3px rgba(0,0,0,0.06));
+}
+.guide-popup[data-arrow="right"]::after {
+  content: ''; position: absolute;
+  right: -10px; top: 50%; transform: translateY(-50%);
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-left: 10px solid #fff;
+  filter: drop-shadow(2px 0 3px rgba(0,0,0,0.06));
+}
+
+.guide-step-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #e8f0fe, #dbeafe);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 12px rgba(26,86,219,0.1);
+}
+.guide-step-title {
+  font-size: 1.15em;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.guide-step-desc {
+  font-size: 0.9em;
+  color: #475569;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+.guide-progress {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.guide-dots {
+  display: flex;
+  gap: 8px;
+}
+.guide-dot {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+.guide-dot.active {
+  background: var(--primary);
+  color: #fff;
+  transform: scale(1.15);
+  box-shadow: 0 2px 8px rgba(26,86,219,0.3);
+}
+.guide-dot.done {
+  background: #bbf7d0;
+  color: #15803d;
+}
+.guide-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.guide-btn {
+  padding: 8px 20px;
+  border-radius: 8px;
+  font-size: 0.85em;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.guide-btn-skip {
+  background: none;
+  color: #94a3b8;
+  font-weight: 500;
+}
+.guide-btn-skip:hover {
+  color: #64748b;
+}
+.guide-btn-prev {
+  background: #f1f5f9;
+  color: #475569;
+}
+.guide-btn-prev:hover {
+  background: #e2e8f0;
+}
+.guide-btn-next {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(26,86,219,0.25);
+}
+.guide-btn-next:hover {
+  background: var(--primary-dark);
+  box-shadow: 0 4px 14px rgba(26,86,219,0.35);
+  transform: translateY(-1px);
+}
+
+/* 引导期间让被高亮的元素提升层级 */
+.guide-active .hero,
+.guide-active .toc-container,
+.guide-active .concept-wall,
+.guide-active .quick-nav-grid,
+.guide-active .sidebar {
+  position: relative;
+  z-index: 9992;
+}
+
+/* ==========================================
+   移动端适配 — 首页
+   ========================================== */
+/* 汉堡菜单按钮 */
+.hamburger-btn {
+  display: none;
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 10001;
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--sidebar-bg);
+  border: 1px solid rgba(255,255,255,0.12);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+}
+.hamburger-btn span {
+  display: block;
+  width: 18px; height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: all 0.25s ease;
+}
+.hamburger-btn.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger-btn.open span:nth-child(2) { opacity: 0; }
+.hamburger-btn.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.sidebar-backdrop {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 9998;
+}
+
+@media (max-width: 768px) {
+  .hamburger-btn { display: flex; }
+  body { flex-direction: column; padding-top: 0; }
+
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 280px !important;
+    min-width: 280px !important;
+    height: 100vh !important;
+    z-index: 9999;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    overflow-y: auto;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.3);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-backdrop.show { display: block; }
+
+  .main {
+    padding: 56px 18px 80px !important;
+    max-width: 100% !important;
+    overflow-x: hidden;
+  }
+
+  /* Hero 区 — 缩小内边距和字号 */
+  .hero { padding: 28px 22px; border-radius: 10px; margin-bottom: 24px; }
+  .hero h1 { font-size: 1.45em; }
+  .hero .hero-desc { font-size: 0.9em; line-height: 1.7; }
+  .hero .hero-tags { gap: 5px; }
+  .hero .hero-tag { font-size: 0.72em; padding: 3px 10px; }
+
+  /* 目录导航 — 描述文字隐藏以节省空间 */
+  .toc-container { margin-bottom: 14px; }
+  .toc-section { margin-bottom: 8px; border-radius: 6px; }
+  .toc-header { padding: 13px 14px; gap: 8px; }
+  .toc-header-icon { width: 34px; height: 34px; font-size: 16px; border-radius: 4px; }
+  .toc-header-title { font-size: 0.9em; }
+  .toc-header-count { font-size: 0.7em; }
+  .toc-header-desc { display: none; }
+  .toc-chevron { font-size: 12px; }
+  .toc-body { padding: 10px 14px; }
+  .toc-grid { grid-template-columns: 1fr; }
+  .toc-item { padding: 6px 10px; font-size: 0.82em; }
+
+  /* 统计栏 — 紧凑两列 */
+  .info-bar { gap: 6px; margin: 20px 0; }
+  .info-item { padding: 8px 10px; font-size: 0.76em; border-radius: 6px; }
+  .info-item .info-num { font-size: 1.1em; }
+
+  /* 概念卡片墙 — 单列，每张卡片紧凑显示 */
+  .concept-wall { grid-template-columns: 1fr; gap: 8px; margin-bottom: 24px; }
+  .concept-card { padding: 14px 16px; border-radius: 6px; }
+  .concept-card::after { top: 10px; right: 12px; font-size: 11px; }
+  .cc-top { gap: 8px; margin-bottom: 8px; }
+  .cc-icon { width: 28px; height: 28px; font-size: 14px; border-radius: 4px; }
+  .cc-name { font-size: 0.95em; }
+  .cc-jp { font-size: 0.74em; }
+  .cc-en { font-size: 0.7em; margin-bottom: 6px; }
+  .cc-desc { font-size: 0.8em; line-height: 1.5; }
+
+  /* 快速导航 — 两列网格 */
+  .quick-nav-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 18px 0; }
+  .quick-nav-item { padding: 12px 13px; border-radius: 6px; }
+  .quick-nav-item .nav-icon { width: 32px; height: 32px; font-size: 16px; border-radius: 4px; }
+  .quick-nav-item .nav-label { font-size: 0.8em; }
+
+  /* 学者卡片 — 单列堆叠 */
+  .scholar-grid { grid-template-columns: 1fr; gap: 10px; margin-bottom: 24px; }
+  .scholar-card { padding: 16px 18px; border-radius: 6px; }
+  .scholar-card .scholar-avatar { width: 38px; height: 38px; font-size: 18px; margin-bottom: 10px; }
+  .scholar-card .name { font-size: 1em; }
+  .scholar-card .affiliation { font-size: 0.78em; }
+  .scholar-card .direction { font-size: 0.85em; }
+  .scholar-card .lab-link { font-size: 0.78em; padding: 4px 10px; margin-top: 10px; }
+
+  /* 模块卡片 — 单列 */
+  .module-grid { grid-template-columns: 1fr; gap: 10px; margin-bottom: 24px; }
+  .module-card { padding: 14px 16px; border-radius: 6px; }
+  .module-card .mod-num { font-size: 0.65em; padding: 2px 6px; margin-bottom: 6px; }
+  .module-card h3 { font-size: 0.95em; margin-bottom: 4px; }
+  .module-card .mod-links { gap: 4px; margin-top: 8px; }
+  .module-card .mod-links a { font-size: 0.74em; padding: 3px 8px; }
+
+  /* 术语库 — 两列 */
+  .glossary-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 12px 0 24px; }
+  .glossary-card { padding: 12px 13px; border-radius: 6px; }
+  .glossary-card .g-icon { font-size: 18px; }
+  .glossary-card .g-info .g-name { font-size: 0.85em; }
+  .glossary-card .g-info .g-desc { font-size: 0.74em; }
+
+  /* 引导弹窗 — 适配窄屏 */
+  .guide-popup { max-width: 90vw; min-width: auto; left: 5vw !important; right: 5vw; padding: 22px 18px; }
+  .guide-step-icon { width: 44px; height: 44px; font-size: 22px; margin-bottom: 14px; border-radius: 12px; }
+  .guide-step-title { font-size: 1.05em; }
+  .guide-step-desc { font-size: 0.85em; line-height: 1.65; }
+
+  /* 通用排版 */
+  h1 { font-size: 1.45em; }
+  h2 { font-size: 1.15em; margin-top: 1.5em; padding-left: 10px; }
+  h3 { font-size: 1em; }
+  p { font-size: 0.93em; line-height: 1.8; }
+  .section-title { font-size: 1em; margin-top: 24px; margin-bottom: 12px; padding-left: 10px; border-left-width: 2px; }
+  table {
+    font-size: 0.76em;
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  pre { padding: 14px 16px; font-size: 0.78em; border-radius: 6px; }
+  blockquote { padding: 12px 16px; font-size: 0.9em; }
+  img { border-radius: 4px; box-shadow: none; }
+  hr { margin: 1.6em 0; }
+}
+
+@media (max-width: 480px) {
+  .main { padding: 50px 14px 60px !important; }
+  .hero { padding: 22px 16px; border-radius: 8px; }
+  .hero h1 { font-size: 1.3em; }
+  .hero .hero-desc { font-size: 0.85em; }
+  .hero .hero-tag { font-size: 0.68em; padding: 2px 8px; }
+  .toc-header { padding: 12px 12px; }
+  .toc-body { padding: 8px 12px; }
+  .concept-card { padding: 12px 14px; }
+  .cc-name { font-size: 0.9em; }
+  .glossary-grid { grid-template-columns: 1fr; }
+  .quick-nav-grid { grid-template-columns: 1fr; }
+  .toc-grid { grid-template-columns: 1fr; }
+  .info-bar { gap: 4px; }
+  .info-item { padding: 6px 8px; font-size: 0.72em; }
+  .section-title { font-size: 0.95em; margin-top: 20px; }
+  .scholar-card { padding: 14px 16px; }
+  .module-card { padding: 12px 14px; }
+  .guide-popup { padding: 18px 16px; }
+  .guide-step-icon { width: 38px; height: 38px; font-size: 18px; }
+  .guide-step-title { font-size: 0.95em; }
+  .guide-step-desc { font-size: 0.82em; }
+}
+</style>
+</head>
+<body>
+<button class="hamburger-btn" id="hamburgerBtn" aria-label="菜单">
+  <span></span><span></span><span></span>
+</button>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <a href="index.html" class="sidebar-logo">
+      <span class="logo-icon">⚛</span>阴离子聚合知识库
+    </a>
+    <div class="sidebar-subtitle">Anionic Polymerization</div>
+  </div>
+  <div class="sidebar-section">
+    <div class="nav-dir">📋 原始资料</div><li><a href="raw/阴离子聚合领域知识研究整理.html">阴离子聚合领域知识研究整理</a></li><li><a href="raw/阴离子聚合思维导图.html">阴离子聚合思维导图</a></li><li><a href="raw/原始资料·三场讲座知识点汇总.html">原始资料·三场讲座知识点汇总</a></li><li><a href="raw/AndTech讲座信息.html">AndTech讲座信息</a></li><li><a href="raw/README.html">README</a></li><div class="nav-dir">📖 术语库</div><li><a href="glossary/00-高频速查表.html">00-高频速查表</a></li><li><a href="glossary/01-聚合反应基础.html">01-聚合反应基础</a></li><li><a href="glossary/02-阴离子聚合专论.html">02-阴离子聚合专论</a></li><li><a href="glossary/03-高分子结构.html">03-高分子结构</a></li><li><a href="glossary/04-表征技术.html">04-表征技术</a></li><li><a href="glossary/05-中日术语陷阱.html">05-中日术语陷阱</a></li><li><a href="glossary/阴离子聚合三语词典.html">阴离子聚合三语词典</a></li><div class="nav-dir">🧠 核心概念</div><li><a href="wiki/concepts/闭环反应.html">闭环反应</a></li><li><a href="wiki/concepts/表征技术总览.html">表征技术总览</a></li><li><a href="wiki/concepts/玻璃化转变温度.html">玻璃化转变温度</a></li><li><a href="wiki/concepts/分子量与分子量分布.html">分子量与分子量分布</a></li><li><a href="wiki/concepts/共聚反应.html">共聚反应</a></li><li><a href="wiki/concepts/官能团兼容.html">官能团兼容</a></li><li><a href="wiki/concepts/核胶法.html">核胶法</a></li><li><a href="wiki/concepts/活性阴离子聚合.html">活性阴离子聚合</a></li><li><a href="wiki/concepts/开环聚合.html">开环聚合</a></li><li><a href="wiki/concepts/扩环聚合.html">扩环聚合</a></li><li><a href="wiki/concepts/立构规整性.html">立构规整性</a></li><li><a href="wiki/concepts/连锁聚合.html">连锁聚合</a></li><li><a href="wiki/concepts/链转移反应.html">链转移反应</a></li><li><a href="wiki/concepts/流变学特性.html">流变学特性</a></li><li><a href="wiki/concepts/嵌段共聚物自组装.html">嵌段共聚物自组装</a></li><li><a href="wiki/concepts/缩聚反应.html">缩聚反应</a></li><li><a href="wiki/concepts/拓扑结构.html">拓扑结构</a></li><li><a href="wiki/concepts/碳阴离子.html">碳阴离子</a></li><li><a href="wiki/concepts/外亚甲基单体.html">外亚甲基单体</a></li><li><a href="wiki/concepts/星形聚合物.html">星形聚合物</a></li><li><a href="wiki/concepts/序列控制.html">序列控制</a></li><li><a href="wiki/concepts/遥爪聚合物.html">遥爪聚合物</a></li><li><a href="wiki/concepts/一次结构.html">一次结构</a></li><li><a href="wiki/concepts/异端基遥爪聚合物.html">异端基遥爪聚合物</a></li><li><a href="wiki/concepts/引发剂.html">引发剂</a></li><li><a href="wiki/concepts/引发体系概览.html">引发体系概览</a></li><li><a href="wiki/concepts/圆偏振发光.html">圆偏振发光</a></li><li><a href="wiki/concepts/自交替聚合.html">自交替聚合</a></li><div class="nav-dir">👤 实体</div><li><a href="wiki/entities/工藤宏人.html">工藤宏人</a></li><li><a href="wiki/entities/金刚烷.html">金刚烷</a></li><li><a href="wiki/entities/平井智康.html">平井智康</a></li><li><a href="wiki/entities/石曽根隆.html">石曽根隆</a></li><li><a href="wiki/entities/AndTech.html">AndTech</a></li><li><a href="wiki/entities/Break-Seal.html">Break-Seal</a></li><li><a href="wiki/entities/p-二乙烯基苯.html">p-二乙烯基苯</a></li><li><a href="wiki/entities/Schlenk瓶.html">Schlenk瓶</a></li><li><a href="wiki/entities/α-亚甲基-γ-丁内酯.html">α-亚甲基-γ-丁内酯</a></li><div class="nav-dir">🔗 综合主题</div><li><a href="wiki/syntheses/从聚合控制到功能材料.html">从聚合控制到功能材料</a></li><li><a href="wiki/syntheses/三位学者研究对比.html">三位学者研究对比</a></li><li><a href="wiki/syntheses/阴离子聚合机理综述.html">阴离子聚合机理综述</a></li><li><a href="wiki/syntheses/阴离子聚合技术演进.html">阴离子聚合技术演进</a></li><li><a href="wiki/syntheses/阴离子聚合知识图谱.html">阴离子聚合知识图谱</a></li>
+  </div>
+</nav>
+<main class="main">
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>阴离子聚合知识库</h1>
+    <p class="hero-desc">系统整理活性阴离子聚合（リビングアニオン重合）领域知识，基于三位日本高分子化学家的前沿研究 —— 从立构规整性、拓扑结构到序列控制的完整知识体系。</p>
+    <div class="hero-tags">
+      <span class="hero-tag">活性阴离子聚合</span>
+      <span class="hero-tag">立构规整性</span>
+      <span class="hero-tag">拓扑高分子</span>
+      <span class="hero-tag">序列控制</span>
+      <span class="hero-tag">中日双语</span>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       目录导航 — 可折叠板块
+       ========================================== -->
+  <div class="section-title" style="margin-top:0;">📂 知识库目录</div>
+  <p style="font-size:0.85em;color:var(--text-secondary);margin-bottom:16px;">点击板块展开或折叠子目录，快速浏览全站内容结构。</p>
+  <div class="toc-container">
+    
+    <div class="toc-section" style="--toc-color: #b45309;">
+      <button class="toc-header" onclick="toggleTOC('toc-raw')" aria-expanded="false">
+        <span class="toc-header-icon">📋</span>
+        <div class="toc-header-text">
+          <span class="toc-header-title">原始资料</span>
+          <span class="toc-header-count">5 项</span>
+        </div>
+        <span class="toc-header-desc">三场讲座笔记、领域研究整理、思维导图</span>
+        <span class="toc-chevron">▾</span>
+      </button>
+      <div class="toc-body" id="toc-raw" style="display:none;">
+        <div class="toc-grid">
+          <a href="raw/阴离子聚合领域知识研究整理.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#b45309;"></span>
+            <span class="toc-item-name">阴离子聚合领域知识研究整理</span>
+          </a>
+          <a href="raw/阴离子聚合思维导图.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#b45309;"></span>
+            <span class="toc-item-name">阴离子聚合思维导图</span>
+          </a>
+          <a href="raw/原始资料·三场讲座知识点汇总.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#b45309;"></span>
+            <span class="toc-item-name">原始资料·三场讲座知识点汇总</span>
+          </a>
+          <a href="raw/AndTech讲座信息.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#b45309;"></span>
+            <span class="toc-item-name">AndTech讲座信息</span>
+          </a>
+          <a href="raw/README.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#b45309;"></span>
+            <span class="toc-item-name">README</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="toc-section" style="--toc-color: #0d9488;">
+      <button class="toc-header" onclick="toggleTOC('toc-glossary')" aria-expanded="false">
+        <span class="toc-header-icon">📖</span>
+        <div class="toc-header-text">
+          <span class="toc-header-title">术语库</span>
+          <span class="toc-header-count">7 项</span>
+        </div>
+        <span class="toc-header-desc">高频速查、三语词典、中日术语陷阱</span>
+        <span class="toc-chevron">▾</span>
+      </button>
+      <div class="toc-body" id="toc-glossary" style="display:none;">
+        <div class="toc-grid">
+          <a href="glossary/00-高频速查表.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#0d9488;"></span>
+            <span class="toc-item-name">00-高频速查表</span>
+          </a>
+          <a href="glossary/01-聚合反应基础.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#0d9488;"></span>
+            <span class="toc-item-name">01-聚合反应基础</span>
+          </a>
+          <a href="glossary/02-阴离子聚合专论.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#0d9488;"></span>
+            <span class="toc-item-name">02-阴离子聚合专论</span>
+          </a>
+          <a href="glossary/03-高分子结构.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#0d9488;"></span>
+            <span class="toc-item-name">03-高分子结构</span>
+          </a>
+          <a href="glossary/04-表征技术.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#0d9488;"></span>
+            <span class="toc-item-name">04-表征技术</span>
+          </a>
+          <a href="glossary/05-中日术语陷阱.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#0d9488;"></span>
+            <span class="toc-item-name">05-中日术语陷阱</span>
+          </a>
+          <a href="glossary/阴离子聚合三语词典.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#0d9488;"></span>
+            <span class="toc-item-name">阴离子聚合三语词典</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="toc-section" style="--toc-color: #1a56db;">
+      <button class="toc-header" onclick="toggleTOC('toc-concepts')" aria-expanded="false">
+        <span class="toc-header-icon">🧠</span>
+        <div class="toc-header-text">
+          <span class="toc-header-title">核心概念</span>
+          <span class="toc-header-count">28 项</span>
+        </div>
+        <span class="toc-header-desc">28个核心概念词条，覆盖三大研究方向</span>
+        <span class="toc-chevron">▾</span>
+      </button>
+      <div class="toc-body" id="toc-concepts" style="display:none;">
+        <div class="toc-grid">
+          <a href="wiki/concepts/闭环反应.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">闭环反应</span>
+          </a>
+          <a href="wiki/concepts/表征技术总览.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">表征技术总览</span>
+          </a>
+          <a href="wiki/concepts/玻璃化转变温度.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">玻璃化转变温度</span>
+          </a>
+          <a href="wiki/concepts/分子量与分子量分布.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">分子量与分子量分布</span>
+          </a>
+          <a href="wiki/concepts/共聚反应.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">共聚反应</span>
+          </a>
+          <a href="wiki/concepts/官能团兼容.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">官能团兼容</span>
+          </a>
+          <a href="wiki/concepts/核胶法.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">核胶法</span>
+          </a>
+          <a href="wiki/concepts/活性阴离子聚合.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">活性阴离子聚合</span>
+          </a>
+          <a href="wiki/concepts/开环聚合.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">开环聚合</span>
+          </a>
+          <a href="wiki/concepts/扩环聚合.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">扩环聚合</span>
+          </a>
+          <a href="wiki/concepts/立构规整性.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">立构规整性</span>
+          </a>
+          <a href="wiki/concepts/连锁聚合.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">连锁聚合</span>
+          </a>
+          <a href="wiki/concepts/链转移反应.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">链转移反应</span>
+          </a>
+          <a href="wiki/concepts/流变学特性.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">流变学特性</span>
+          </a>
+          <a href="wiki/concepts/嵌段共聚物自组装.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">嵌段共聚物自组装</span>
+          </a>
+          <a href="wiki/concepts/缩聚反应.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">缩聚反应</span>
+          </a>
+          <a href="wiki/concepts/拓扑结构.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">拓扑结构</span>
+          </a>
+          <a href="wiki/concepts/碳阴离子.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">碳阴离子</span>
+          </a>
+          <a href="wiki/concepts/外亚甲基单体.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">外亚甲基单体</span>
+          </a>
+          <a href="wiki/concepts/星形聚合物.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">星形聚合物</span>
+          </a>
+          <a href="wiki/concepts/序列控制.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">序列控制</span>
+          </a>
+          <a href="wiki/concepts/遥爪聚合物.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">遥爪聚合物</span>
+          </a>
+          <a href="wiki/concepts/一次结构.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">一次结构</span>
+          </a>
+          <a href="wiki/concepts/异端基遥爪聚合物.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">异端基遥爪聚合物</span>
+          </a>
+          <a href="wiki/concepts/引发剂.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">引发剂</span>
+          </a>
+          <a href="wiki/concepts/引发体系概览.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">引发体系概览</span>
+          </a>
+          <a href="wiki/concepts/圆偏振发光.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">圆偏振发光</span>
+          </a>
+          <a href="wiki/concepts/自交替聚合.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#1a56db;"></span>
+            <span class="toc-item-name">自交替聚合</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="toc-section" style="--toc-color: #7c3aed;">
+      <button class="toc-header" onclick="toggleTOC('toc-entities')" aria-expanded="false">
+        <span class="toc-header-icon">👤</span>
+        <div class="toc-header-text">
+          <span class="toc-header-title">实体</span>
+          <span class="toc-header-count">9 项</span>
+        </div>
+        <span class="toc-header-desc">学者、试剂、实验设备、关键化合物</span>
+        <span class="toc-chevron">▾</span>
+      </button>
+      <div class="toc-body" id="toc-entities" style="display:none;">
+        <div class="toc-grid">
+          <a href="wiki/entities/工藤宏人.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#7c3aed;"></span>
+            <span class="toc-item-name">工藤宏人</span>
+          </a>
+          <a href="wiki/entities/金刚烷.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#7c3aed;"></span>
+            <span class="toc-item-name">金刚烷</span>
+          </a>
+          <a href="wiki/entities/平井智康.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#7c3aed;"></span>
+            <span class="toc-item-name">平井智康</span>
+          </a>
+          <a href="wiki/entities/石曽根隆.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#7c3aed;"></span>
+            <span class="toc-item-name">石曽根隆</span>
+          </a>
+          <a href="wiki/entities/AndTech.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#7c3aed;"></span>
+            <span class="toc-item-name">AndTech</span>
+          </a>
+          <a href="wiki/entities/Break-Seal.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#7c3aed;"></span>
+            <span class="toc-item-name">Break-Seal</span>
+          </a>
+          <a href="wiki/entities/p-二乙烯基苯.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#7c3aed;"></span>
+            <span class="toc-item-name">p-二乙烯基苯</span>
+          </a>
+          <a href="wiki/entities/Schlenk瓶.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#7c3aed;"></span>
+            <span class="toc-item-name">Schlenk瓶</span>
+          </a>
+          <a href="wiki/entities/α-亚甲基-γ-丁内酯.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#7c3aed;"></span>
+            <span class="toc-item-name">α-亚甲基-γ-丁内酯</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="toc-section" style="--toc-color: #c2410c;">
+      <button class="toc-header" onclick="toggleTOC('toc-syntheses')" aria-expanded="false">
+        <span class="toc-header-icon">🔗</span>
+        <div class="toc-header-text">
+          <span class="toc-header-title">综合主题</span>
+          <span class="toc-header-count">5 项</span>
+        </div>
+        <span class="toc-header-desc">知识图谱、机理综述、技术演进、学者对比</span>
+        <span class="toc-chevron">▾</span>
+      </button>
+      <div class="toc-body" id="toc-syntheses" style="display:none;">
+        <div class="toc-grid">
+          <a href="wiki/syntheses/从聚合控制到功能材料.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#c2410c;"></span>
+            <span class="toc-item-name">从聚合控制到功能材料</span>
+          </a>
+          <a href="wiki/syntheses/三位学者研究对比.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#c2410c;"></span>
+            <span class="toc-item-name">三位学者研究对比</span>
+          </a>
+          <a href="wiki/syntheses/阴离子聚合机理综述.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#c2410c;"></span>
+            <span class="toc-item-name">阴离子聚合机理综述</span>
+          </a>
+          <a href="wiki/syntheses/阴离子聚合技术演进.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#c2410c;"></span>
+            <span class="toc-item-name">阴离子聚合技术演进</span>
+          </a>
+          <a href="wiki/syntheses/阴离子聚合知识图谱.html" class="toc-item">
+            <span class="toc-item-dot" style="background:#c2410c;"></span>
+            <span class="toc-item-name">阴离子聚合知识图谱</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 统计信息 -->
+  <div class="info-bar">
+    <div class="info-item"><span class="info-num">3</span> 位教授</div>
+    <div class="info-item"><span class="info-num">29</span> 核心概念</div>
+    <div class="info-item"><span class="info-num">7</span> 主题模块</div>
+    <div class="info-item"><span class="info-num">100+</span> 术语条目</div>
+  </div>
+
+  <!-- ==========================================
+       29 个核心概念卡片墙
+       ========================================== -->
+  <div class="section-title">🧠 29个核心概念</div>
+  <p style="font-size:0.9em;color:var(--text-secondary);margin-bottom:16px;">点击任意卡片，在新窗口中打开详细词条页面。按学者研究方向分组着色。</p>
+  <div class="concept-wall">
+    
+    <a href="wiki/concepts/活性阴离子聚合.html" target="_blank" class="concept-card" style="border-left: 3px solid #1a56db;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#1a56db15;">⚛</span>
+        <span class="cc-tag" style="background:rgba(26,86,219,0.1);color:#1a56db;">平井 智康</span>
+      </div>
+      <div class="cc-name">活性阴离子聚合</div>
+      <div class="cc-jp">リビングアニオン重合</div>
+      <div class="cc-en">Living Anionic Polymerization</div>
+      <div class="cc-desc">链端永不死亡的聚合方法，无终止无转移，分子量精确可控，分散度极窄。</div>
+    </a>
+    <a href="wiki/concepts/立构规整性.html" target="_blank" class="concept-card" style="border-left: 3px solid #1a56db;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#1a56db15;">🔷</span>
+        <span class="cc-tag" style="background:rgba(26,86,219,0.1);color:#1a56db;">平井 智康</span>
+      </div>
+      <div class="cc-name">立构规整性</div>
+      <div class="cc-jp">タクティシティー</div>
+      <div class="cc-en">Tacticity</div>
+      <div class="cc-desc">主链上手性中心的空间构型排列规整程度，决定结晶性、光学性能与生物活性。</div>
+    </a>
+    <a href="wiki/concepts/圆偏振发光.html" target="_blank" class="concept-card" style="border-left: 3px solid #1a56db;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#1a56db15;">💡</span>
+        <span class="cc-tag" style="background:rgba(26,86,219,0.1);color:#1a56db;">平井 智康</span>
+      </div>
+      <div class="cc-name">圆偏振发光</div>
+      <div class="cc-jp">円偏光発光</div>
+      <div class="cc-en">CPL</div>
+      <div class="cc-desc">手性发光材料发射左旋或右旋圆偏振光不对称的光物理现象，手性光学材料核心指标。</div>
+    </a>
+    <a href="wiki/concepts/嵌段共聚物自组装.html" target="_blank" class="concept-card" style="border-left: 3px solid #1a56db;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#1a56db15;">🧩</span>
+        <span class="cc-tag" style="background:rgba(26,86,219,0.1);color:#1a56db;">平井 智康</span>
+      </div>
+      <div class="cc-name">嵌段共聚物自组装</div>
+      <div class="cc-jp">自己組織化</div>
+      <div class="cc-en">Block Copolymer Self-Assembly</div>
+      <div class="cc-desc">不同链段因热力学不相容在纳米尺度自发形成有序结构的过程。</div>
+    </a>
+    <a href="wiki/concepts/一次结构.html" target="_blank" class="concept-card" style="border-left: 3px solid #1a56db;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#1a56db15;">🏗</span>
+        <span class="cc-tag" style="background:rgba(26,86,219,0.1);color:#1a56db;">平井 智康</span>
+      </div>
+      <div class="cc-name">一次结构</div>
+      <div class="cc-jp">一次構造</div>
+      <div class="cc-en">Primary Structure</div>
+      <div class="cc-desc">高分子最基本的结构层面，包括立构规整性、序列排布、端基结构，决定所有高级结构。</div>
+    </a>
+    <a href="wiki/concepts/连锁聚合.html" target="_blank" class="concept-card" style="border-left: 3px solid #1a56db;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#1a56db15;">🔗</span>
+        <span class="cc-tag" style="background:rgba(26,86,219,0.1);color:#1a56db;">平井 智康</span>
+      </div>
+      <div class="cc-name">连锁聚合</div>
+      <div class="cc-jp">連鎖重合</div>
+      <div class="cc-en">Chain Polymerization</div>
+      <div class="cc-desc">通过活性中心沿链端依次加成单体使链增长的聚合反应。</div>
+    </a>
+    <a href="wiki/concepts/引发剂.html" target="_blank" class="concept-card" style="border-left: 3px solid #1a56db;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#1a56db15;">🔥</span>
+        <span class="cc-tag" style="background:rgba(26,86,219,0.1);color:#1a56db;">平井 智康</span>
+      </div>
+      <div class="cc-name">引发剂</div>
+      <div class="cc-jp">開始剤</div>
+      <div class="cc-en">Initiator</div>
+      <div class="cc-desc">引发聚合反应、产生初始活性中心的化学物质，阴离子聚合中通常为亲核试剂。</div>
+    </a>
+    <a href="wiki/concepts/碳阴离子.html" target="_blank" class="concept-card" style="border-left: 3px solid #1a56db;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#1a56db15;">⚡</span>
+        <span class="cc-tag" style="background:rgba(26,86,219,0.1);color:#1a56db;">平井 智康</span>
+      </div>
+      <div class="cc-name">碳阴离子</div>
+      <div class="cc-jp">カルバニオン</div>
+      <div class="cc-en">Carbanion</div>
+      <div class="cc-desc">碳原子带一对孤对电子的负离子 R₃C:⁻，阴离子聚合的活性中心。</div>
+    </a>
+    <a href="wiki/concepts/引发体系概览.html" target="_blank" class="concept-card" style="border-left: 3px solid #1a56db;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#1a56db15;">🧪</span>
+        <span class="cc-tag" style="background:rgba(26,86,219,0.1);color:#1a56db;">平井 智康</span>
+      </div>
+      <div class="cc-name">引发体系概览</div>
+      <div class="cc-jp">開始剤体系</div>
+      <div class="cc-en">Initiator Systems</div>
+      <div class="cc-desc">高分子合成中引发剂与催化剂的选择策略，涵盖有机锂、Lewis酸等多种体系。</div>
+    </a>
+    <a href="wiki/concepts/分子量与分子量分布.html" target="_blank" class="concept-card" style="border-left: 3px solid #1a56db;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#1a56db15;">📏</span>
+        <span class="cc-tag" style="background:rgba(26,86,219,0.1);color:#1a56db;">平井 智康</span>
+      </div>
+      <div class="cc-name">分子量与分子量分布</div>
+      <div class="cc-jp">分子量と分子量分布</div>
+      <div class="cc-en">Molecular Weight & Distribution</div>
+      <div class="cc-desc">聚合物最基本的参数，Mn=[M]/[I]×转化率，分散度 Đ 决定性能均一性。</div>
+    </a>
+    <a href="wiki/concepts/拓扑结构.html" target="_blank" class="concept-card" style="border-left: 3px solid #c2410c;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#c2410c15;">🕸</span>
+        <span class="cc-tag" style="background:rgba(194,65,12,0.1);color:#c2410c;">工藤 宏人</span>
+      </div>
+      <div class="cc-name">拓扑结构</div>
+      <div class="cc-jp">非直鎖状ポリマー</div>
+      <div class="cc-en">Topology</div>
+      <div class="cc-desc">聚合物链连接方式决定的三维骨架形态——线形、星形、环状、刷形。</div>
+    </a>
+    <a href="wiki/concepts/扩环聚合.html" target="_blank" class="concept-card" style="border-left: 3px solid #c2410c;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#c2410c15;">⭕</span>
+        <span class="cc-tag" style="background:rgba(194,65,12,0.1);color:#c2410c;">工藤 宏人</span>
+      </div>
+      <div class="cc-name">扩环聚合</div>
+      <div class="cc-jp">環拡大重合</div>
+      <div class="cc-en">Ring-Expansion Polymerization</div>
+      <div class="cc-desc">从环状引发剂出发，单体嵌入环中使环扩大，始终保持环状拓扑的聚合方法。</div>
+    </a>
+    <a href="wiki/concepts/流变学特性.html" target="_blank" class="concept-card" style="border-left: 3px solid #c2410c;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#c2410c15;">🌊</span>
+        <span class="cc-tag" style="background:rgba(194,65,12,0.1);color:#c2410c;">工藤 宏人</span>
+      </div>
+      <div class="cc-name">流变学特性</div>
+      <div class="cc-jp">レオロジー特性</div>
+      <div class="cc-en">Rheological Properties</div>
+      <div class="cc-desc">材料受力时流动与变形的行为，拓扑结构是流变行为的"总开关"。</div>
+    </a>
+    <a href="wiki/concepts/星形聚合物.html" target="_blank" class="concept-card" style="border-left: 3px solid #c2410c;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#c2410c15;">⭐</span>
+        <span class="cc-tag" style="background:rgba(194,65,12,0.1);color:#c2410c;">工藤 宏人</span>
+      </div>
+      <div class="cc-name">星形聚合物</div>
+      <div class="cc-jp">スター型ポリマー</div>
+      <div class="cc-en">Star Polymer</div>
+      <div class="cc-desc">多条线形臂从中心核放射状连接，同分子量下流体力学体积更小、末端官能团密度更高。</div>
+    </a>
+    <a href="wiki/concepts/核胶法.html" target="_blank" class="concept-card" style="border-left: 3px solid #c2410c;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#c2410c15;">🧲</span>
+        <span class="cc-tag" style="background:rgba(194,65,12,0.1);color:#c2410c;">工藤 宏人</span>
+      </div>
+      <div class="cc-name">核胶法</div>
+      <div class="cc-jp">コアゲル法</div>
+      <div class="cc-en">Core-Gel Method</div>
+      <div class="cc-desc">用少量交联剂使多条活性臂末端交联形成微凝胶核，合成星形聚合物的方法。</div>
+    </a>
+    <a href="wiki/concepts/遥爪聚合物.html" target="_blank" class="concept-card" style="border-left: 3px solid #c2410c;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#c2410c15;">🪝</span>
+        <span class="cc-tag" style="background:rgba(194,65,12,0.1);color:#c2410c;">工藤 宏人</span>
+      </div>
+      <div class="cc-name">遥爪聚合物</div>
+      <div class="cc-jp">テレケリックポリマー</div>
+      <div class="cc-en">Telechelic Polymer</div>
+      <div class="cc-desc">链两端均带反应性官能团的聚合物，可构建非直链拓扑高阶结构的前体。</div>
+    </a>
+    <a href="wiki/concepts/异端基遥爪聚合物.html" target="_blank" class="concept-card" style="border-left: 3px solid #c2410c;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#c2410c15;">🔀</span>
+        <span class="cc-tag" style="background:rgba(194,65,12,0.1);color:#c2410c;">工藤 宏人</span>
+      </div>
+      <div class="cc-name">异端基遥爪聚合物</div>
+      <div class="cc-jp">ヘテロテレケリック</div>
+      <div class="cc-en">Heterotelechelic Polymer</div>
+      <div class="cc-desc">链两端带不同反应性官能团，允许选择性分子内反应，是合成环状聚合物的关键前体。</div>
+    </a>
+    <a href="wiki/concepts/闭环反应.html" target="_blank" class="concept-card" style="border-left: 3px solid #c2410c;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#c2410c15;">🔄</span>
+        <span class="cc-tag" style="background:rgba(194,65,12,0.1);color:#c2410c;">工藤 宏人</span>
+      </div>
+      <div class="cc-name">闭环反应</div>
+      <div class="cc-jp">閉環反応</div>
+      <div class="cc-en">Ring-Closure Reaction</div>
+      <div class="cc-desc">将线形前体转化为环状高分子的传统方法，利用互补端基在极稀溶液中分子内偶联。</div>
+    </a>
+    <a href="wiki/concepts/开环聚合.html" target="_blank" class="concept-card" style="border-left: 3px solid #c2410c;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#c2410c15;">📐</span>
+        <span class="cc-tag" style="background:rgba(194,65,12,0.1);color:#c2410c;">工藤 宏人</span>
+      </div>
+      <div class="cc-name">开环聚合</div>
+      <div class="cc-jp">開環重合</div>
+      <div class="cc-en">Ring-Opening Polymerization</div>
+      <div class="cc-desc">环状单体在引发剂作用下开环形成线形聚合物的聚合反应。</div>
+    </a>
+    <a href="wiki/concepts/官能团兼容.html" target="_blank" class="concept-card" style="border-left: 3px solid #15803d;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#15803d15;">🛡</span>
+        <span class="cc-tag" style="background:rgba(21,128,61,0.1);color:#15803d;">石曽根 隆</span>
+      </div>
+      <div class="cc-name">官能团兼容</div>
+      <div class="cc-jp">官能基共存</div>
+      <div class="cc-en">Functional Group Tolerance</div>
+      <div class="cc-desc">在活性阴离子聚合中保护极性官能团不被碳阴离子破坏，拓展到含功能基团单体的关键技术。</div>
+    </a>
+    <a href="wiki/concepts/序列控制.html" target="_blank" class="concept-card" style="border-left: 3px solid #15803d;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#15803d15;">🧬</span>
+        <span class="cc-tag" style="background:rgba(21,128,61,0.1);color:#15803d;">石曽根 隆</span>
+      </div>
+      <div class="cc-name">序列控制</div>
+      <div class="cc-jp">配列制御</div>
+      <div class="cc-en">Sequence Control</div>
+      <div class="cc-desc">精确调控聚合物链上单体的排列顺序，终极目标是定序性高分子。</div>
+    </a>
+    <a href="wiki/concepts/自交替聚合.html" target="_blank" class="concept-card" style="border-left: 3px solid #15803d;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#15803d15;">🎯</span>
+        <span class="cc-tag" style="background:rgba(21,128,61,0.1);color:#15803d;">石曽根 隆</span>
+      </div>
+      <div class="cc-name">自交替聚合</div>
+      <div class="cc-jp">自己アニオン交互重合</div>
+      <div class="cc-en">Self-Alternating Polymerization</div>
+      <div class="cc-desc">使用单一AB型非对称乙烯基单体，自身交替排列成A-B-A-B序列的聚合方法。</div>
+    </a>
+    <a href="wiki/concepts/外亚甲基单体.html" target="_blank" class="concept-card" style="border-left: 3px solid #15803d;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#15803d15;">🔰</span>
+        <span class="cc-tag" style="background:rgba(21,128,61,0.1);color:#15803d;">石曽根 隆</span>
+      </div>
+      <div class="cc-name">外亚甲基单体</div>
+      <div class="cc-jp">エキソメチレンモノマー</div>
+      <div class="cc-en">Exomethylene Monomer</div>
+      <div class="cc-desc">双键末端位于环外的亚甲基单体，具有高阴离子聚合性和聚合物可降解性。</div>
+    </a>
+    <a href="wiki/concepts/共聚反应.html" target="_blank" class="concept-card" style="border-left: 3px solid #15803d;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#15803d15;">🧶</span>
+        <span class="cc-tag" style="background:rgba(21,128,61,0.1);color:#15803d;">石曽根 隆</span>
+      </div>
+      <div class="cc-name">共聚反应</div>
+      <div class="cc-jp">共重合</div>
+      <div class="cc-en">Copolymerization</div>
+      <div class="cc-desc">两种或以上不同单体共同参与聚合，产物为共聚物。</div>
+    </a>
+    <a href="wiki/concepts/缩聚反应.html" target="_blank" class="concept-card" style="border-left: 3px solid #15803d;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#15803d15;">💧</span>
+        <span class="cc-tag" style="background:rgba(21,128,61,0.1);color:#15803d;">石曽根 隆</span>
+      </div>
+      <div class="cc-name">缩聚反应</div>
+      <div class="cc-jp">縮重合</div>
+      <div class="cc-en">Condensation Polymerization</div>
+      <div class="cc-desc">多官能团单体通过缩合反应逐步形成聚合物，释放小分子副产物。</div>
+    </a>
+    <a href="wiki/concepts/链转移反应.html" target="_blank" class="concept-card" style="border-left: 3px solid #15803d;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#15803d15;">↗</span>
+        <span class="cc-tag" style="background:rgba(21,128,61,0.1);color:#15803d;">石曽根 隆</span>
+      </div>
+      <div class="cc-name">链转移反应</div>
+      <div class="cc-jp">連鎖移動</div>
+      <div class="cc-en">Chain Transfer</div>
+      <div class="cc-desc">活性中心从增长链转移到其他分子，导致原链终止、新链开始，是分子量控制的主要副反应。</div>
+    </a>
+    <a href="wiki/concepts/玻璃化转变温度.html" target="_blank" class="concept-card" style="border-left: 3px solid #15803d;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#15803d15;">🌡</span>
+        <span class="cc-tag" style="background:rgba(21,128,61,0.1);color:#15803d;">石曽根 隆</span>
+      </div>
+      <div class="cc-name">玻璃化转变温度</div>
+      <div class="cc-jp">ガラス転移温度</div>
+      <div class="cc-en">Tg</div>
+      <div class="cc-desc">高分子从硬而脆的玻璃态转变为软而韧的高弹态的温度范围，决定使用温度窗口。</div>
+    </a>
+    <a href="wiki/concepts/表征技术总览.html" target="_blank" class="concept-card" style="border-left: 3px solid #6d28d9;">
+      <div class="cc-top">
+        <span class="cc-icon" style="background:#6d28d915;">🔬</span>
+        <span class="cc-tag" style="background:rgba(109,40,217,0.1);color:#6d28d9;">综合</span>
+      </div>
+      <div class="cc-name">表征技术总览</div>
+      <div class="cc-jp">キャラクタリゼーション</div>
+      <div class="cc-en">Characterization Overview</div>
+      <div class="cc-desc">活性阴离子聚合精密控制所需的核心表征技术——GPC、NMR、DSC、MALDI-TOF等。</div>
+    </a>
+  </div>
+
+  <!-- 快速导航 -->
+  <div class="quick-nav-grid">
+    <a href="glossary/00-高频速查表.html" class="quick-nav-item">
+      <span class="nav-icon" style="background:#e8f0fe;">⚡</span>
+      <span class="nav-label">高频速查表</span>
+    </a>
+    <a href="glossary/05-中日术语陷阱.html" class="quick-nav-item">
+      <span class="nav-icon" style="background:#fff7ed;">⚠</span>
+      <span class="nav-label">中日术语陷阱</span>
+    </a>
+    <a href="wiki/syntheses/三位学者研究对比.html" class="quick-nav-item">
+      <span class="nav-icon" style="background:#fdf4ff;">🔬</span>
+      <span class="nav-label">学者对比</span>
+    </a>
+    <a href="wiki/syntheses/阴离子聚合机理综述.html" class="quick-nav-item">
+      <span class="nav-icon" style="background:#eff6ff;">⚙</span>
+      <span class="nav-label">聚合机理综述</span>
+    </a>
+    <a href="raw/原始资料·三场讲座知识点汇总.html" class="quick-nav-item">
+      <span class="nav-icon" style="background:#fffbeb;">📋</span>
+      <span class="nav-label">原始讲座资料</span>
+    </a>
+  </div>
+
+  <!-- 三位核心学者 -->
+  <div class="section-title">三位核心学者</div>
+  <div class="scholar-grid">
+    <div class="scholar-card">
+      <div class="scholar-avatar" style="background:#e8f0fe;">🔷</div>
+      <div class="name"><a href="wiki/entities/平井智康.html">平井 智康</a></div>
+      <div class="affiliation">大阪工业大学 · 准教授</div>
+      <div class="direction">立构规整性 · CPL 材料 · 装置简化</div>
+      <a href="https://www.oit.ac.jp/laboratory/room/263/" target="_blank" class="lab-link" rel="noopener">🔗 实验室主页</a>
+    </div>
+    <div class="scholar-card">
+      <div class="scholar-avatar" style="background:#fff7ed;">🟠</div>
+      <div class="name"><a href="wiki/entities/工藤宏人.html">工藤 宏人</a></div>
+      <div class="affiliation">关西大学 · 教授</div>
+      <div class="direction">拓扑结构 · 活性扩环聚合 · 流变学</div>
+      <a href="https://www2.kansai-u.ac.jp/kudo-lab/theme.html" target="_blank" class="lab-link" rel="noopener">🔗 实验室主页</a>
+    </div>
+    <div class="scholar-card">
+      <div class="scholar-avatar" style="background:#f0fdf4;">🟢</div>
+      <div class="name"><a href="wiki/entities/石曽根隆.html">石曽根 隆</a></div>
+      <div class="affiliation">东京科学大学 · 教授</div>
+      <div class="direction">官能团兼容 · 序列控制 · 定序高分子</div>
+      <a href="http://www.ishizone-cap.mac.titech.ac.jp/equipment.html" target="_blank" class="lab-link" rel="noopener">🔗 实验室主页</a>
+    </div>
+  </div>
+
+  <!-- 七大主题模块 -->
+  <div class="section-title">七大主题模块</div>
+  <div class="module-grid">
+    <div class="module-card">
+      <span class="mod-num">1</span>
+      <h3>聚合反应基础</h3>
+      <div class="mod-links">
+        <a href="wiki/concepts/连锁聚合.html">连锁聚合</a>
+        <a href="wiki/concepts/缩聚反应.html">缩聚反应</a>
+        <a href="wiki/concepts/共聚反应.html">共聚反应</a>
+        <a href="wiki/concepts/开环聚合.html">开环聚合</a>
+        <a href="wiki/concepts/扩环聚合.html">扩环聚合</a>
+        <a href="wiki/concepts/自交替聚合.html">自交替聚合</a>
+      </div>
+    </div>
+    <div class="module-card">
+      <span class="mod-num">2</span>
+      <h3>阴离子聚合专论</h3>
+      <div class="mod-links">
+        <a href="wiki/concepts/活性阴离子聚合.html">活性阴离子聚合</a>
+        <a href="wiki/concepts/引发剂.html">引发剂</a>
+        <a href="wiki/concepts/碳阴离子.html">碳阴离子</a>
+        <a href="wiki/concepts/链转移反应.html">链转移反应</a>
+        <a href="wiki/concepts/官能团兼容.html">官能团兼容</a>
+      </div>
+    </div>
+    <div class="module-card">
+      <span class="mod-num">3</span>
+      <h3>高分子结构</h3>
+      <div class="mod-links">
+        <a href="wiki/concepts/一次结构.html">一次结构</a>
+        <a href="wiki/concepts/立构规整性.html">立构规整性</a>
+        <a href="wiki/concepts/分子量与分子量分布.html">分子量</a>
+        <a href="wiki/concepts/序列控制.html">序列控制</a>
+        <a href="wiki/concepts/玻璃化转变温度.html">玻璃化转变温度</a>
+      </div>
+    </div>
+    <div class="module-card">
+      <span class="mod-num">4</span>
+      <h3>表征技术</h3>
+      <div class="mod-links">
+        <a href="wiki/concepts/表征技术总览.html">技术总览</a>
+        <a href="glossary/04-表征技术.html">术语库</a>
+      </div>
+    </div>
+    <div class="module-card">
+      <span class="mod-num">5</span>
+      <h3>材料性能</h3>
+      <div class="mod-links">
+        <a href="wiki/concepts/流变学特性.html">流变学特性</a>
+        <a href="wiki/concepts/圆偏振发光.html">圆偏振发光</a>
+        <a href="wiki/concepts/嵌段共聚物自组装.html">自组装</a>
+      </div>
+    </div>
+    <div class="module-card">
+      <span class="mod-num">6</span>
+      <h3>催化剂体系</h3>
+      <div class="mod-links">
+        <a href="wiki/concepts/引发体系概览.html">引发体系概览</a>
+        <a href="wiki/concepts/引发剂.html">引发剂</a>
+      </div>
+    </div>
+    <div class="module-card">
+      <span class="mod-num">7</span>
+      <h3>中日术语对比</h3>
+      <div class="mod-links">
+        <a href="glossary/05-中日术语陷阱.html">术语陷阱</a>
+        <a href="glossary/阴离子聚合三语词典.html">三语词典</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 术语库 -->
+  <div class="section-title">术语库</div>
+  <div class="glossary-grid">
+    <a href="glossary/00-高频速查表.html" class="glossary-card">
+      <span class="g-icon">⚡</span>
+      <div class="g-info"><div class="g-name">00 高频速查表</div><div class="g-desc">同传秒查 · 高危陷阱</div></div>
+    </a>
+    <a href="glossary/01-聚合反应基础.html" class="glossary-card">
+      <span class="g-icon">🧬</span>
+      <div class="g-info"><div class="g-name">01 聚合反应基础</div><div class="g-desc">加聚 · 缩聚 · 共聚</div></div>
+    </a>
+    <a href="glossary/02-阴离子聚合专论.html" class="glossary-card">
+      <span class="g-icon">⚛</span>
+      <div class="g-info"><div class="g-name">02 阴离子聚合专论</div><div class="g-desc">引发剂 · 活性聚合</div></div>
+    </a>
+    <a href="glossary/03-高分子结构.html" class="glossary-card">
+      <span class="g-icon">🔷</span>
+      <div class="g-info"><div class="g-name">03 高分子结构</div><div class="g-desc">立构 · 序列 · 分子量</div></div>
+    </a>
+    <a href="glossary/04-表征技术.html" class="glossary-card">
+      <span class="g-icon">🔬</span>
+      <div class="g-info"><div class="g-name">04 表征技术</div><div class="g-desc">NMR · GPC · DSC</div></div>
+    </a>
+    <a href="glossary/05-中日术语陷阱.html" class="glossary-card">
+      <span class="g-icon">⚠</span>
+      <div class="g-info"><div class="g-name">05 中日术语陷阱</div><div class="g-desc">伪同源词 · 片假名</div></div>
+    </a>
+  </div>
+
+  <!-- 综合主题 -->
+  <div class="section-title">综合主题</div>
+  <div class="quick-nav-grid">
+    <a href="wiki/syntheses/阴离子聚合知识图谱.html" class="quick-nav-item">
+      <span class="nav-icon" style="background:#eff6ff;">🗺</span>
+      <span class="nav-label">知识图谱</span>
+    </a>
+    <a href="wiki/syntheses/阴离子聚合机理综述.html" class="quick-nav-item">
+      <span class="nav-icon" style="background:#f0fdf4;">📖</span>
+      <span class="nav-label">聚合机理综述</span>
+    </a>
+    <a href="wiki/syntheses/从聚合控制到功能材料.html" class="quick-nav-item">
+      <span class="nav-icon" style="background:#fff7ed;">🔄</span>
+      <span class="nav-label">从控制到材料</span>
+    </a>
+    <a href="wiki/syntheses/阴离子聚合技术演进.html" class="quick-nav-item">
+      <span class="nav-icon" style="background:#fdf4ff;">📜</span>
+      <span class="nav-label">技术演进史</span>
+    </a>
+  </div>
+
+  <!-- 页脚信息 -->
+  <hr>
+  <p style="font-size:0.85em;color:var(--text-muted);text-align:center;">
+    本知识库基于 AndTech「リビングアニオン重合を利用した機能性高分子の精密合成」线上讲座（编号 S260665，2026年6月26日）<br>
+    知识是网状结构，不是线形列表。用链接自由探索吧。
+  </p>
+  <p style="text-align:center;margin-top:16px;">
+    <button onclick="showGuide()" style="background:none;border:1px solid var(--border);padding:6px 18px;border-radius:20px;font-size:0.8em;color:var(--text-muted);cursor:pointer;font-family:inherit;transition:all 0.15s;" onmouseover="this.style.borderColor='var(--primary)';this.style.color='var(--primary)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--text-muted)'">💡 重新查看使用引导</button>
+  </p>
+
+</main>
+
+<!-- ==========================================
+   使用引导动画
+   ========================================== -->
+<div class="guide-overlay" id="guideOverlay"></div>
+<div class="guide-popup" id="guidePopup">
+  <div class="guide-progress">
+    <div class="guide-dots" id="guideDots"></div>
+  </div>
+  <div class="guide-step-icon" id="guideIcon"></div>
+  <div class="guide-step-title" id="guideTitle"></div>
+  <div class="guide-step-desc" id="guideDesc"></div>
+  <div class="guide-actions">
+    <button class="guide-btn guide-btn-skip" id="guideSkip">跳过引导</button>
+    <button class="guide-btn guide-btn-prev" id="guidePrev" style="display:none;">上一步</button>
+    <button class="guide-btn guide-btn-next" id="guideNext">下一步</button>
+  </div>
+</div>
+<div class="guide-spotlight" id="guideSpotlight"></div>
+
+<script>
+// 可折叠目录导航
+function toggleTOC(id) {
+  const body = document.getElementById(id);
+  const btn = body.previousElementSibling;
+  if (body.style.display === 'none' || body.style.display === '') {
+    body.style.display = 'block';
+    btn.setAttribute('aria-expanded', 'true');
+  } else {
+    body.style.display = 'none';
+    btn.setAttribute('aria-expanded', 'false');
+  }
+}
+
+// 汉堡菜单 — 移动端侧边栏
+(function(){
+  const btn = document.getElementById('hamburgerBtn');
+  const sidebar = document.getElementById('sidebar');
+  const backdrop = document.getElementById('sidebarBackdrop');
+  if (!btn || !sidebar || !backdrop) return;
+
+  function openSidebar() {
+    sidebar.classList.add('open');
+    btn.classList.add('open');
+    backdrop.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSidebar() {
+    sidebar.classList.remove('open');
+    btn.classList.remove('open');
+    backdrop.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  btn.addEventListener('click', function() {
+    sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
+  });
+  backdrop.addEventListener('click', closeSidebar);
+  sidebar.addEventListener('click', function(e) {
+    if (e.target.tagName === 'A') setTimeout(closeSidebar, 200);
+  });
+  window.addEventListener('resize', function() {
+    if (window.innerWidth > 768) closeSidebar();
+  });
+})();
+
+(function(){
+  // 引导步骤定义
+  const steps = [
+    {
+      target: '.hero',
+      title: '欢迎来到阴离子聚合知识库',
+      desc: '这是一个系统整理活性阴离子聚合（リビングアニオン重合）领域知识的专业网站。让我们花 30 秒快速了解如何使用。',
+      icon: '⚛',
+      placement: 'center'
+    },
+    {
+      target: '.toc-container',
+      title: '可折叠目录导航',
+      desc: '知识库分为 5 大板块：原始资料、术语库、核心概念、实体、综合主题。点击板块标题即可展开或折叠子目录，快速浏览全站内容。',
+      icon: '📂',
+      placement: 'top'
+    },
+    {
+      target: '.concept-wall',
+      title: '29 个核心概念卡片墙',
+      desc: '按三位教授的研究方向分组着色：蓝色为平井智康（立构规整性+CPL），橙色为工藤宏人（拓扑结构+流变学），绿色为石曽根隆（官能团兼容+序列控制）。点击任意卡片可在新窗口打开详细词条。',
+      icon: '🧠',
+      placement: 'top'
+    },
+    {
+      target: '.quick-nav-grid',
+      title: '快速导航入口',
+      desc: '高频速查表、中日术语陷阱、学者对比……常用页面一键直达，无需在目录中层层翻找。',
+      icon: '🚀',
+      placement: 'top'
+    },
+    {
+      target: '.sidebar',
+      title: '左侧边栏导航',
+      desc: '所有页面都在侧边栏中按分类列出。当前页面会高亮显示，点击任意条目即可跳转。深色主题让导航区与内容区形成清晰对比。',
+      icon: '🗂',
+      placement: 'right'
+    }
+  ];
+
+  let currentStep = -1;
+  const overlay = document.getElementById('guideOverlay');
+  const popup = document.getElementById('guidePopup');
+  const spotlight = document.getElementById('guideSpotlight');
+  const dotsEl = document.getElementById('guideDots');
+  const iconEl = document.getElementById('guideIcon');
+  const titleEl = document.getElementById('guideTitle');
+  const descEl = document.getElementById('guideDesc');
+  const skipBtn = document.getElementById('guideSkip');
+  const prevBtn = document.getElementById('guidePrev');
+  const nextBtn = document.getElementById('guideNext');
+
+  // 构建进度点
+  for (let i = 0; i < steps.length; i++) {
+    const dot = document.createElement('span');
+    dot.className = 'guide-dot';
+    dot.textContent = i + 1;
+    dotsEl.appendChild(dot);
+  }
+  const allDots = dotsEl.querySelectorAll('.guide-dot');
+
+  function getTargetRect(targetSelector) {
+    const el = document.querySelector(targetSelector);
+    if (!el) return null;
+    const rect = el.getBoundingClientRect();
+    // 扩展 8px 让高亮框稍微溢出
+    return {
+      top: rect.top - 8,
+      left: rect.left - 8,
+      width: rect.width + 16,
+      height: rect.height + 16
+    };
+  }
+
+  function positionPopup(targetSelector, placement) {
+    const targetEl = document.querySelector(targetSelector);
+    if (!targetEl) {
+      popup.style.top = '50%';
+      popup.style.left = '50%';
+      popup.style.transform = 'translate(-50%, -50%)';
+      return;
+    }
+    const rect = targetEl.getBoundingClientRect();
+    const popupW = popup.offsetWidth;
+    const popupH = popup.offsetHeight;
+    const gap = 20;
+    let top, left, arrowSide;
+
+    switch (placement) {
+      case 'top':
+        top = rect.top - popupH - gap;
+        left = rect.left + rect.width / 2 - popupW / 2;
+        arrowSide = 'bottom';
+        break;
+      case 'right':
+        top = rect.top + rect.height / 2 - popupH / 2;
+        left = rect.right + gap;
+        arrowSide = 'left';
+        break;
+      case 'bottom':
+        top = rect.bottom + gap;
+        left = rect.left + rect.width / 2 - popupW / 2;
+        arrowSide = 'top';
+        break;
+      case 'left':
+        top = rect.top + rect.height / 2 - popupH / 2;
+        left = rect.left - popupW - gap;
+        arrowSide = 'right';
+        break;
+      case 'center':
+      default:
+        top = rect.top + rect.height / 2 - popupH / 2;
+        left = rect.left + rect.width / 2 - popupW / 2;
+        arrowSide = '';
+        break;
+    }
+
+    // 边界修正
+    left = Math.max(12, Math.min(left, window.innerWidth - popupW - 12));
+    top = Math.max(12, Math.min(top, window.innerHeight - popupH - 12));
+
+    popup.style.top = top + 'px';
+    popup.style.left = left + 'px';
+    popup.style.transform = 'none';
+    popup.setAttribute('data-arrow', arrowSide);
+  }
+
+  function updateSpotlight(targetSelector, placement) {
+    if (placement === 'center' || !targetSelector) {
+      spotlight.style.display = 'none';
+      return;
+    }
+    const rect = getTargetRect(targetSelector);
+    if (!rect) {
+      spotlight.style.display = 'none';
+      return;
+    }
+    spotlight.style.display = 'block';
+    spotlight.style.top = rect.top + 'px';
+    spotlight.style.left = rect.left + 'px';
+    spotlight.style.width = rect.width + 'px';
+    spotlight.style.height = rect.height + 'px';
+    spotlight.style.borderRadius = '12px';
+    // 脉冲动画重置
+    spotlight.style.animation = 'none';
+    spotlight.offsetHeight;
+    spotlight.style.animation = 'spotlightPulse 2s ease-in-out infinite';
+  }
+
+  function showStep(index) {
+    if (index < 0 || index >= steps.length) return;
+    currentStep = index;
+    const step = steps[index];
+
+    iconEl.textContent = step.icon;
+    titleEl.textContent = step.title;
+    descEl.textContent = step.desc;
+
+    // 更新进度点
+    allDots.forEach((d, i) => {
+      d.classList.toggle('active', i === index);
+      d.classList.toggle('done', i < index);
+    });
+
+    // 按钮状态
+    prevBtn.style.display = index > 0 ? 'inline-flex' : 'none';
+    nextBtn.textContent = index === steps.length - 1 ? '完成引导' : '下一步';
+
+    // 显示/隐藏 overlay
+    if (step.placement === 'center') {
+      overlay.style.display = 'block';
+      overlay.style.background = 'rgba(0,0,0,0.55)';
+    } else {
+      overlay.style.display = 'block';
+      overlay.style.background = 'rgba(0,0,0,0.35)';
+    }
+
+    // 位置与高亮
+    updateSpotlight(step.target, step.placement);
+
+    // 先让 popup 可见但透明以测量尺寸
+    popup.style.opacity = '0';
+    popup.style.display = 'block';
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        positionPopup(step.target, step.placement);
+        popup.style.opacity = '1';
+        // 滚动到目标可见
+        const targetEl = document.querySelector(step.target);
+        if (targetEl && step.placement !== 'center') {
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          // 重新定位
+          setTimeout(() => {
+            updateSpotlight(step.target, step.placement);
+            positionPopup(step.target, step.placement);
+          }, 400);
+        }
+      });
+    });
+  }
+
+  function hideGuide() {
+    popup.style.display = 'none';
+    popup.style.opacity = '0';
+    overlay.style.display = 'none';
+    spotlight.style.display = 'none';
+    currentStep = -1;
+    // 保存到 localStorage 以免每次刷新都弹出
+    try { localStorage.setItem('anionic_guide_done', '1'); } catch(e) {}
+  }
+
+  function nextStep() {
+    if (currentStep >= steps.length - 1) {
+      hideGuide();
+      return;
+    }
+    showStep(currentStep + 1);
+  }
+
+  function prevStep() {
+    if (currentStep <= 0) return;
+    showStep(currentStep - 1);
+  }
+
+  nextBtn.addEventListener('click', nextStep);
+  prevBtn.addEventListener('click', prevStep);
+  skipBtn.addEventListener('click', hideGuide);
+  overlay.addEventListener('click', hideGuide);
+
+  // 键盘导航
+  document.addEventListener('keydown', function(e) {
+    if (currentStep < 0) return;
+    if (e.key === 'Escape') hideGuide();
+    if (e.key === 'ArrowRight' || e.key === 'Enter') nextStep();
+    if (e.key === 'ArrowLeft') prevStep();
+  });
+
+  // 检查是否已经完成过引导
+  let shouldShow = true;
+  try { shouldShow = !localStorage.getItem('anionic_guide_done'); } catch(e) {}
+
+  if (shouldShow) {
+    // 稍微延迟以确保页面渲染完成
+    setTimeout(() => showStep(0), 600);
+  }
+
+  // 提供手动重新打开引导的方法（控制台可调用）
+  window.showGuide = function() {
+    try { localStorage.removeItem('anionic_guide_done'); } catch(e) {}
+    showStep(0);
+  };
+})();
+</script>
+
+</body>
+</html>
